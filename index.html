@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adil Zaib</title>
+<meta name="description" content="Adil Zaib — software engineer and engineering lead. I work on direct-booking and property management technology for the vacation rental industry.">
+<meta property="og:title" content="Adil Zaib">
+<meta property="og:description" content="Software engineer and engineering lead.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBFAF8;
+    --fg:#1c1b19;
+    --muted:#6b6862;
+    --faint:#e6e3dd;
+    --accent:#2f6f4f;        /* quiet, unexpected green — not a template blue */
+    --maxw:620px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);color:var(--fg);
+    font-family:'JetBrains Mono',ui-monospace,monospace;
+    font-size:15px;line-height:1.7;
+    padding:0 24px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:var(--maxw);margin:0 auto;padding:72px 0 90px}
+  a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--faint);transition:border-color .15s,color .15s}
+  a:hover{color:var(--accent);border-color:var(--accent)}
+
+  .head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .head h1{font-family:'Newsreader',serif;font-weight:500;font-size:1.5rem;letter-spacing:-0.01em;border:none}
+  .head .role{color:var(--muted);font-size:.82rem}
+
+  .bio{margin-top:40px}
+  .bio p{font-family:'Newsreader',serif;font-size:1.19rem;line-height:1.6;color:#2a2824}
+  .bio p + p{margin-top:18px}
+  .bio a{border-bottom-color:#cfcabf}
+
+  .sec{margin-top:54px}
+  .sec > h2{
+    font-size:.74rem;font-weight:500;color:var(--muted);
+    letter-spacing:.06em;text-transform:lowercase;
+    padding-bottom:10px;border-bottom:1px solid var(--faint);margin-bottom:6px;
+  }
+
+  .row{display:flex;gap:18px;padding:15px 0;border-bottom:1px solid var(--faint);align-items:baseline}
+  .row:last-child{border-bottom:none}
+  .row .what{flex:1}
+  .row .what .t{font-family:'Newsreader',serif;font-size:1.12rem;color:var(--fg)}
+  .row .what .d{color:var(--muted);font-size:.84rem;margin-top:3px;line-height:1.55}
+  .row .side{color:var(--muted);font-size:.72rem;white-space:nowrap;text-align:right}
+
+  .empty{color:var(--muted);padding:16px 0 2px;font-family:'Newsreader',serif;font-style:italic;font-size:1.05rem}
+
+  .contact{margin-top:54px;padding-top:22px;border-top:1px solid var(--faint)}
+  .contact p{font-family:'Newsreader',serif;font-size:1.12rem;color:#2a2824;margin-bottom:14px}
+  .contact .links{display:flex;gap:20px;flex-wrap:wrap;font-size:.86rem}
+
+  footer{margin-top:56px;color:var(--muted);font-size:.72rem}
+
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){*{transition:none}}
+  @media(max-width:480px){
+    .page{padding:52px 0 70px}
+    .bio p{font-size:1.1rem}
+    .row .side{font-size:.68rem}
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <div class="head">
+    <h1>Adil Zaib</h1>
+    <span class="role">Software engineer · Pakistan</span>
+  </div>
+
+  <div class="bio">
+    <p>I'm an engineer who leads a small team building direct-booking and property management technology for the vacation rental industry. I spend most of my time where the systems meet — pulling data out of a dozen different platforms and making it behave like one.</p>
+    <p>I still write code every day. The work I like best is the unglamorous kind: a sync that has to be reliable, an integration nobody else wants to touch, infrastructure that quietly holds up under load.</p>
+    <p>Outside the day job I build AI side projects to understand where agents actually earn their keep, I'm slowly sharpening my writing, and I'm working toward leading engineering at a larger scale — eventually from the UK.</p>
+  </div>
+
+  <section class="sec">
+    <h2>how i help rental owners</h2>
+    <div class="row"><div class="what"><div class="t">Your own direct-booking site</div><div class="d">A booking website that's yours — guests reserve and pay directly, so you're not handing a cut of every stay to the big platforms.</div></div><div class="side">Direct bookings</div></div>
+    <div class="row"><div class="what"><div class="t">Your listings, synced in one place</div><div class="d">Connected to the property management system you already use, so calendars, rates and availability stay right everywhere without double work.</div></div><div class="side">PMS integration</div></div>
+    <div class="row"><div class="what"><div class="t">More revenue you keep</div><div class="d">Fewer commissions, a guest relationship you own, and a site that's fast and reliable through peak season.</div></div><div class="side">Less OTA reliance</div></div>
+  </section>
+
+  <section class="sec">
+    <h2>what i'm working on</h2>
+    <div class="row"><div class="what"><div class="t">A multi-platform booking engine</div><div class="d">Connecting many property management systems into one backend that powers direct-booking sites for hundreds of clients.</div></div><div class="side">Laravel · APIs</div></div>
+    <div class="row"><div class="what"><div class="t">AI tooling for a lean team</div><div class="d">Agents, retrieval, and an MCP layer that take routine work off a small engineering team.</div></div><div class="side">Python · LLMs</div></div>
+    <div class="row"><div class="what"><div class="t">Infrastructure at scale</div><div class="d">Containers, pipelines, and the day-to-day of keeping a large fleet of client sites healthy.</div></div><div class="side">Docker · CI/CD</div></div>
+  </section>
+
+  <section class="sec">
+    <h2>projects</h2>
+    <div class="row"><div class="what"><div class="t">Multi-PMS data platform</div><div class="d">The core of my current work — aggregating listings and availability across the property ecosystem into direct-booking websites built for real traffic and messy upstream data.</div></div><div class="side">Laravel<br>Redis · REST</div></div>
+    <div class="row"><div class="what"><div class="t">Agentic AI tooling</div><div class="d">Internal tools using AI agents and the Model Context Protocol, with retrieval over our own data, to automate the repetitive parts of building and supporting the platform.</div></div><div class="side">Python<br>MCP · RAG</div></div>
+    <div class="row"><div class="what"><div class="t">Fleet infrastructure</div><div class="d">Deployment and reliability for hundreds of client WordPress sites — containerized services and automated pipelines across cloud hosts.</div></div><div class="side">Docker<br>AWS · DO</div></div>
+  </section>
+
+  <section class="sec">
+    <h2>writing</h2>
+    <p class="empty">Notes on the engineering problems I'm working through — coming soon.</p>
+  </section>
+
+  <div class="contact">
+    <p>Say hello.</p>
+    <div class="links">
+      <a href="mailto:adil.zaib418@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/adil-zaib/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/AdilZaib" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <footer>© 2026 Adil Zaib</footer>
+
+</main>
+</body>
+</html>
