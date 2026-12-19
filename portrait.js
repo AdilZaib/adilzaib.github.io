@@ -309,7 +309,7 @@ function draw(now, tg) {
   if (!sets[k]) ch.doodle.forEach((path, i) => strokePath(path, bx, by, box, clamp01(settle * 1.4 - i * 0.06), Math.floor(clock * 3) * 0.9));
 
   // margin note with a hand-drawn arrow to the portrait
-  ctx.fillStyle = HOT; ctx.font = `600 ${Math.round((narrow ? 21 : 27) * dpr)}px Caveat, cursive`;
+  ctx.fillStyle = HOT; ctx.font = `600 ${Math.round((narrow ? 21 : 27 * Math.max(1, Math.min(1.7, vw / 1600))) * dpr)}px Caveat, cursive`;
   const nx = narrow ? vw / 2 : bx + box * 0.2, ny = narrow ? by - 14 : by + box * 0.02;
   const fit = narrow ? Math.min(1, ((vw - 24) * dpr) / ctx.measureText(ch.note).width) : 1;
   ctx.save(); ctx.translate(nx * dpr, ny * dpr); ctx.rotate(-0.06); ctx.scale(fit, fit);

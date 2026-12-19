@@ -513,3 +513,34 @@ section.panel>.inner{width:100%}
 
 /* touch screens: every swipe settles on a section, so the portrait always re-forms on a whole slide and never rests half-way between two */
 @media (hover:none) and (pointer:coarse){html{scroll-snap-type:y mandatory}.screen{scroll-snap-stop:always}}
+/* big screens: type, text column and side padding grow with the window so the left side keeps its weight beside the portrait */
+@media (min-width:1600px){
+  :root{--pad:clamp(72px,6.5vw,230px)}
+  html{font-size:clamp(16px,1vw,27px)}
+  body{font-size:1.0625rem}
+  .screen .col{width:min(100%,31.25rem)}
+  .screen#top .col{width:min(100%,65rem)}
+  .nav{height:clamp(68px,4.25vw,104px)}
+  .nav nav a,.btn{font-size:.9375rem}
+  .nav nav a{padding:.56rem 1rem}
+  .btn{height:2.875rem;padding:0 1.375rem}
+  .logo{font-size:1.0625rem;padding:.3rem .875rem .3rem .625rem}
+  .logo img{width:2.375rem;height:auto}
+  .panel .inner{max-width:67.5rem}
+  .site-foot .inner{max-width:77.5rem}
+  .principles p,.tools p,.offers p,.timeline p{font-size:.97rem}
+  .case-meta,.case-panels dt,.when,.foot,.clock b,.pill,.overlap{font-size:.9rem}
+  .case-panels dd,.faq details p{font-size:1rem}
+  .foot-base{font-size:.8125rem}
+  .pill{height:2.5rem;padding:0 1rem}
+  .voy{zoom:1.15}
+  .sig-txt{font-size:3.375rem}
+  .case-tabs button{font-size:.97rem}
+  .clock b{font-size:.875rem}
+  .clock .chip,.clock i{font-size:.75rem}
+  .clock{padding:.875rem}
+  .clock img.flag{width:1.5rem;height:1rem}
+  .foot-name{font-size:min(22.2vw,20.1rem,31vh)}
+}
+@media (min-width:1900px){.voy{zoom:1.3}}
+@media (min-width:2400px){.voy{zoom:1.55}}
