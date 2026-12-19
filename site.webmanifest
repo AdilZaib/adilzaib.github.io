@@ -1,0 +1,25 @@
+{
+  "name": "Adil Zaib",
+  "short_name": "Adil Zaib",
+  "description": "Adil Zaib is Head of Development at Boostly. Engineering notes on booking systems for short-term rentals: integrations, payments, reliability and applied AI.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

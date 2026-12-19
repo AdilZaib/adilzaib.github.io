@@ -1,0 +1,36 @@
+# Adil Zaib
+
+> Adil Zaib is Head of Development at Boostly (since 2023; he joined as Senior Software Engineer in 2022). He builds booking systems for short-term rentals, leads the engineering team and still writes code. He is based in Pakistan and works at Boostly, a UK company. This is a personal site and the views are his own. He does not take on freelance or contract work.
+
+## Background
+
+- 2017: master's in computer science, University of Agriculture, Faisalabad
+- 2018: operations and distribution work
+- 2020: freelance WordPress, Laravel and booking-system work
+- 2022: Senior Software Engineer at Boostly
+- 2023 to now: Head of Development at Boostly
+
+## On this site
+
+- [Home](https://adilzaib.com/): the full story, in order
+- [Engineering notes](https://adilzaib.com/#engineering): four problems that come up when you connect booking systems, and how to handle each
+- [How a direct booking works](https://adilzaib.com/#rentals): a plain walk through what happens between a guest pressing Book and the reservation landing in the host's calendar
+- [Contact](https://adilzaib.com/#contact)
+
+## Questions answered on the site
+
+### Can a host take direct bookings without leaving their PMS?
+Usually, yes. The booking is created in the PMS through its API, so the calendar, the team and the channel manager see it like any other reservation.
+
+### Why can't an Airbnb-only host take direct bookings the same way?
+Airbnb doesn't allow third parties to create bookings outside its channel-manager partners. The usual alternative for Airbnb-only hosts is an enquiry flow: the guest asks, and the host replies by email or WhatsApp.
+
+### Can guests pay in their own currency?
+Often, yes. Where the setup supports it, the guest sees and pays in their own currency and the PMS receives the reservation in the host's.
+
+### Does live PMS data slow a website down?
+It should not. Listing content can be cached on the site and refreshed when something changes, so pages do not wait on the PMS.
+
+## Elsewhere
+
+- [LinkedIn](https://www.linkedin.com/in/adil-zaib)

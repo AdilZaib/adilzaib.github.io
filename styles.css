@@ -1,0 +1,369 @@
+/* Adil Zaib portfolio. Light theme only. One accent. Radius rule: buttons are pills, photos 14px, everything else square. */
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/sg-normal.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Caveat";src:url(fonts/caveat.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/sg-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+
+:root{
+  --bg:#ffffff;
+  --ink:#141a18;
+  --soft:#4c5753;
+  --line:#cfd5d0;
+  --accent:#1d4ed8;
+  --accent-ink:#ffffff;
+  --pad:clamp(20px,5vw,72px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  /* z scale: canvas 0, content 1, nav 10, skip link 20 */
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,p,dl,dd,ol{margin:0}
+ol{padding:0;list-style:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.skip{position:absolute;left:-999px;top:8px;z-index:20;background:var(--ink);color:var(--bg);padding:8px 14px}
+.skip:focus{left:8px}
+
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+/* film grain: fixed, never on a scrolling layer */
+main{position:relative;z-index:1}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:10;height:68px;padding:0 var(--pad);display:flex;align-items:center;gap:32px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav-name{font-weight:700;letter-spacing:-.02em;text-decoration:none;font-size:18px;margin-right:auto}
+.nav nav{display:flex;gap:28px}
+.nav nav a{text-decoration:none;font-size:15px;color:var(--soft);transition:color .2s}
+.nav nav a:hover{color:var(--ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:600;line-height:1;font-family:inherit;text-decoration:none;white-space:nowrap;cursor:pointer;border:1.5px solid var(--ink);transition:transform .25s var(--ease),background .2s,color .2s,border-color .2s}
+.btn:active{transform:scale(.97)}
+.btn-solid{background:var(--ink);color:var(--bg)}
+.btn-solid:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--bg)}
+.nav-cta{height:40px;padding:0 18px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* sections */
+section{padding:clamp(96px,14vh,160px) var(--pad);min-height:100dvh;display:flex;align-items:center}
+.col{width:min(100%,560px)}
+.col.wide{width:min(100%,720px)}
+.col-right{margin-left:auto}
+
+h1{font-size:clamp(2.7rem,4.9vw,4.9rem);line-height:1.02;letter-spacing:-.04em;font-weight:650;text-wrap:balance}
+h1 em{font-style:italic;font-weight:500;color:var(--accent)}
+h2{font-size:clamp(1.9rem,3.1vw,2.9rem);line-height:1.08;letter-spacing:-.035em;font-weight:650;text-wrap:balance}
+h3{font-size:1.35rem;letter-spacing:-.02em;font-weight:650;margin:72px 0 24px}
+h4{font-size:1.05rem;letter-spacing:-.01em;font-weight:650;margin-bottom:6px}
+.lede{font-size:1.2rem;line-height:1.5;color:var(--soft);margin:24px 0 36px;max-width:30em}
+.sub{color:var(--soft);margin:18px 0 44px;max-width:34em}
+p{color:var(--soft)}
+
+.hero{padding-top:96px}
+.hero .col{width:min(100%,800px)}
+
+/* case studies */
+.cases{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}
+.case-tabs{display:flex;flex-direction:column}
+.case-tabs button{appearance:none;background:none;border:0;border-left:2px solid var(--line);padding:12px 0 12px 16px;text-align:left;font:500 15.5px/1.35 inherit;font-family:inherit;color:var(--soft);cursor:pointer;transition:color .2s,border-color .2s}
+.case-tabs button:hover{color:var(--ink)}
+.case-tabs button[aria-selected="true"]{color:var(--ink);border-left-color:var(--accent);font-weight:650}
+.case-meta{font-size:14px;color:var(--accent);font-weight:600;margin-bottom:18px}
+.case-panels dt{font-weight:650;font-size:14px;color:var(--ink);margin-top:16px}
+.case-panels dt:first-child{margin-top:0}
+.case-panels dd{color:var(--soft);font-size:16px}
+.case-panels [role=tabpanel]:not([hidden]){animation:panel .5s var(--ease)}
+@keyframes panel{from{opacity:0;transform:translateY(10px)}}
+
+.principles,.tools{display:grid;grid-template-columns:1fr 1fr;gap:32px 40px}
+.principles p,.tools p,.offers p{font-size:15.5px}
+
+/* rentals */
+.photos{display:grid;grid-template-columns:4fr 5fr 4fr;gap:12px;align-items:end;margin-bottom:48px}
+.photos img{display:block;width:100%;height:auto;border-radius:14px;object-fit:cover}
+.photos img:nth-child(1){aspect-ratio:4/5}
+.photos img:nth-child(2){aspect-ratio:5/4}
+.photos img:nth-child(3){aspect-ratio:1}
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
+.offers .span{grid-column:1/-1;max-width:26em}
+
+.sub.tight{margin:-12px 0 24px}
+.pms-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.pms-tabs button{appearance:none;height:38px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font:600 14.5px/1 inherit;font-family:inherit;color:var(--soft);cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .25s var(--ease)}
+.pms-tabs button:hover{border-color:var(--ink);color:var(--ink)}
+.pms-tabs button:active{transform:scale(.97)}
+.pms-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pms-panel{margin-top:26px;min-height:230px}
+.pms-panel h4{font-size:1.5rem;letter-spacing:-.025em}
+.pms-rows{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pms-rows dt{font-size:13.5px;color:var(--soft)}
+.pms-rows dd{font-weight:600;font-size:15.5px;line-height:1.4;color:var(--ink);margin-top:2px}
+.pms-panel.swap{animation:panel .45s var(--ease)}
+.also{margin-top:8px;font-size:15px}
+.also b{color:var(--ink);font-weight:650}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font-weight:600;color:var(--ink);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:2px;top:13px;font-size:22px;font-weight:400;color:var(--accent);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 18px;font-size:16px}
+
+/* experience */
+.timeline{margin-top:40px;display:grid;gap:30px}
+.timeline li{display:grid;grid-template-columns:120px 1fr;gap:20px}
+.when{font-size:14px;font-weight:600;color:var(--accent);padding-top:3px}
+.timeline p{font-size:15.5px}
+
+/* contact */
+.contact .col{width:min(100%,640px)}
+.mail{display:inline-block;margin:36px 0 28px;font-size:clamp(1.3rem,2.6vw,2rem);font-weight:650;letter-spacing:-.03em;text-decoration-color:var(--accent);text-underline-offset:6px;text-decoration-thickness:2px}
+.mail:hover{color:var(--accent)}
+.foot{margin-top:56px;font-size:14px;max-width:36em}
+@media (max-width:900px){.foot{margin-top:28px;font-size:13px}}
+
+/* scroll reveal: sequence the read, nothing more */
+@media (prefers-reduced-motion:no-preference){
+  .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none}
+  .js .hero .lede,.js .hero .actions{animation:rise 1s var(--ease) both;animation-delay:.45s}
+  .js .hero .actions{animation-delay:.58s}
+  /* headings rise word by word from behind a mask */
+  .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .07em .14em 0;margin:0 -.07em -.14em 0}
+  .w>span{display:inline-block;transform:translateY(112%);transition:transform 1s var(--ease);transition-delay:calc(var(--i)*38ms)}
+  .in .w>span{transform:none}
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pms-panel.swap,.case-panels [role=tabpanel]{animation:none}}
+
+/* below 900px: single column, scene sits faint behind the text */
+@media (max-width:900px){
+  #scene{opacity:.4}
+  .nav nav{display:none}
+  .col,.col.wide,.contact .col{width:100%}
+  .col-right{margin-left:0}
+  section{min-height:0;padding-top:88px;padding-bottom:88px}
+  .hero{min-height:100dvh}
+  .cases{grid-template-columns:1fr;gap:24px}
+  .principles,.tools,.offers{grid-template-columns:1fr;gap:24px}
+  .timeline li{grid-template-columns:1fr;gap:4px}
+  .pms-rows{grid-template-columns:1fr;gap:12px}
+  .pms-panel{min-height:0}
+}
+
+/* ---------- story layout: full-height screens over the 3D world, opaque panels for the detail ---------- */
+.scrim{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 88%,transparent) 30%,transparent 58%)}
+.screen{min-height:120dvh;align-items:center}
+.screen .col{width:min(100%,500px)}
+.screen#top .col{width:min(100%,560px)}
+.screen .lede{margin:20px 0 32px}
+.screen .when{font-size:1rem;font-weight:650;color:var(--accent);margin-bottom:14px;padding:0}
+.panel{display:block;min-height:0;position:relative;z-index:2;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(72px,11vh,130px) var(--pad)}
+.panel .inner{max-width:1080px;margin:0 auto}
+.panel .cases{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px}
+.panel .principles,.panel .tools{grid-template-columns:repeat(4,1fr)}
+.panel .offers{grid-template-columns:repeat(3,1fr)}
+.panel .offers .span{grid-column:auto;max-width:none}
+.panel .photos{max-width:760px}
+.panel .pms,.panel .faq{max-width:760px}
+.contact .col{width:min(100%,560px)}
+@media (max-width:900px){
+  .scrim{background:linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 90%,transparent) 34%,transparent 56%)}
+  #scene{opacity:1}
+  .screen{min-height:125dvh;align-items:flex-start;padding-top:96px}
+  .panel .principles,.panel .tools,.panel .offers,.panel .cases{grid-template-columns:1fr;gap:24px}
+}
+
+/* ---------- booking demo ---------- */
+.panel h2.second{margin-top:clamp(80px,12vh,130px)}
+.demo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start}
+.demo-label{font-size:14px;color:var(--soft);margin-bottom:14px}
+.demo-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:380px}
+.demo-cal span{font-size:12px;color:var(--soft);text-align:center;padding-bottom:2px}
+.demo-cal button{appearance:none;aspect-ratio:1;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-size:14px;font-weight:600;line-height:1;font-family:inherit;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s var(--ease)}
+.demo-cal button:hover:not(:disabled){border-color:var(--ink)}
+.demo-cal button:active:not(:disabled){transform:scale(.94)}
+.demo-cal button.in{background:color-mix(in srgb,var(--accent) 16%,transparent);border-color:transparent}
+.demo-cal button.edge{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.demo-cal button:disabled{cursor:not-allowed;color:var(--soft);text-decoration:line-through;background:color-mix(in srgb,var(--ink) 7%,transparent);border-color:transparent}
+.demo-cal button.won{background:var(--ink);color:var(--bg);text-decoration:none}
+.demo-sum{margin:18px 0 14px;font-weight:600;color:var(--ink);min-height:1.6em}
+.demo-toggle{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--soft);margin-bottom:22px;cursor:pointer}
+.demo-toggle input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--accent);flex:none}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.4;cursor:not-allowed;pointer-events:none}
+.demo-cal.busy button{pointer-events:none}
+.demo-cal button.out{border-style:dashed;border-color:var(--ink)}
+.demo-card{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.demo-card span{font-size:14px;color:var(--soft)}
+.demo-card b{font-weight:650;color:var(--ink);text-align:right}
+.demo-card.bad b,.demo-card.good b{color:var(--accent)}
+.demo-steps{counter-reset:step}
+.demo-steps li{counter-increment:step;display:grid;grid-template-columns:34px 1fr;column-gap:14px;padding:13px 0}
+.demo-steps li::before{content:counter(step);grid-row:1/3;width:30px;height:30px;border-radius:999px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:650;transition:background .3s,color .3s,border-color .3s}
+.demo-steps b{font-weight:650;color:var(--ink)}
+.demo-steps span{font-size:15px;color:var(--soft)}
+.demo-steps li.now::before{border-color:var(--ink)}
+.demo-steps li.ok::before{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.demo-steps li.no::before{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);content:"\00d7"}
+.demo-steps li.skip b{text-decoration:line-through}
+@media (max-width:900px){.demo{grid-template-columns:1fr;gap:36px}.demo-cal{max-width:none}}
+
+/* ---------- timeline scrolling: every scroll lands on a full screen ---------- */
+/* touch screens snap natively; mouse and trackpad are handled in main.js so one scroll always moves one screen */
+@media (hover:none) and (pointer:coarse){html{scroll-snap-type:y mandatory}}
+.screen{min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always}
+/* the long content sections snap at their top, then scroll freely inside */
+.panel{scroll-snap-align:start}
+@media (max-width:900px){.screen{min-height:100dvh}}
+
+/* shorter chapter copy on phones leaves the portrait more room */
+.lede .phone{display:none}
+@media (max-width:900px){.lede .wide{display:none}.lede .phone{display:inline}}
+
+/* ---------- logo: the straw hat beside the initials ---------- */
+.logo{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--bg);font-size:17px;line-height:1;transition:transform .2s}
+.logo img{display:block;width:38px;height:auto;transition:transform .25s}
+.logo:hover img{transform:rotate(-8deg) translateY(-1px)}
+.logo:active{transform:scale(.97)}
+
+/* ---------- first slide: words on top, portrait centred beneath ---------- */
+.screen#top{align-items:flex-start;justify-content:center;text-align:center;padding-top:clamp(92px,13vh,128px)}
+.screen#top .col{width:min(100%,720px)}
+.screen#top .lede{margin:16px auto 24px;max-width:30em}
+.screen#top .actions{justify-content:center}
+.scrim{transition:opacity .5s}
+.hero-centred .scrim{opacity:0}
+
+/* ---------- intro: two-tone headline, one quiet line, no buttons ---------- */
+.screen#top .col{width:min(100%,1040px)}
+.screen#top h1{font-size:clamp(2.2rem,5.1vw,4.5rem);line-height:1.04;letter-spacing:-.045em;font-weight:700;text-wrap:initial}
+.screen#top h1 .l1,.screen#top h1 .l2{display:block}
+.screen#top h1 .l2{color:#868b88}
+.screen#top h1 .hot{color:var(--accent);font-weight:inherit}
+.screen#top .lede{margin:18px auto 0;color:var(--soft);font-size:1.0625rem;max-width:none}
+
+/* ---------- nav: three floating pills, links centred ---------- */
+.nav{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;height:76px;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+.nav>*{pointer-events:auto}
+.nav .logo{justify-self:start;margin-right:0;box-shadow:0 3px 0 var(--ink)}
+.nav .nav-cta{justify-self:end}
+.nav nav{gap:2px;padding:4px;border:2px solid var(--ink);border-radius:999px;background:var(--bg);box-shadow:0 3px 0 var(--ink)}
+.nav nav a{padding:9px 16px;border-radius:999px;font-size:15px;font-weight:600;line-height:1;color:var(--ink);transition:background .2s,color .2s}
+.nav nav a:hover{background:var(--ink);color:var(--bg)}
+@media (max-width:900px){.nav{grid-template-columns:1fr auto;height:68px}}
+
+/* ---------- footer: where I am, when I'm around, and the hat ---------- */
+.site-foot.panel{background:var(--accent);color:#fff;border:0;border-radius:36px 36px 0 0;padding:clamp(64px,11vh,104px) var(--pad) 24px;overflow:hidden}
+.site-foot .inner{max-width:1240px}
+.site-foot a{color:inherit}
+.foot-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.site-foot h2{font-size:clamp(1.8rem,2.9vw,2.6rem);line-height:1.1;text-wrap:initial}
+.site-foot h2 span{color:rgba(255,255,255,.64)}
+.clocks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.clock{position:relative;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:14px 14px 13px;display:grid;gap:6px}
+.clock.home{background:#f6c65b}
+.clock b{font-size:14px;font-weight:650;white-space:nowrap}
+.clock time{font-size:clamp(1.6rem,2.4vw,2.1rem);font-weight:750;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.clock .chip{justify-self:start;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:5px 8px;border-radius:999px;background:rgba(20,26,24,.09)}
+.clock i{position:absolute;top:-12px;right:10px;font-style:normal;font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;background:var(--ink);color:#fff}
+.foot-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(40px,7vh,72px)}
+.pill{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;background:#fff;color:var(--ink)!important;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);font-size:14.5px;font-weight:650;line-height:1;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.pill:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
+.pill:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.pill.top{margin-left:auto}
+.foot-name{margin:clamp(44px,7vh,80px) 0 0;font-size:min(22.2vw,20.1rem);font-weight:800;letter-spacing:-.065em;line-height:.86;white-space:nowrap;color:#fff}
+.cap{position:relative;display:inline-block}
+.cap img{position:absolute;left:50%;top:-.2em;width:.8em;height:auto;max-width:none;transform:translateX(-50%) rotate(-9deg);filter:drop-shadow(0 .03em .03em rgba(10,20,80,.35))}
+.foot-base{display:flex;justify-content:space-between;gap:24px;margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.28);font-size:13px;color:rgba(255,255,255,.82)}
+.foot-base span:last-child{max-width:46em;text-align:right}
+@media (max-width:900px){
+  .site-foot.panel{border-radius:24px 24px 0 0}
+  .foot-top{grid-template-columns:1fr;gap:36px}
+  .clocks{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  .foot-base{flex-direction:column;gap:10px}
+  .foot-base span:last-child{text-align:left}
+}
+@media (max-width:900px){
+  .screen#top h1{font-size:clamp(1.45rem,6.5vw,2.2rem)}
+  .pill.top{margin-left:0}
+}
+
+/* ---------- nav: soft blur behind the pills so passing text never fights them; the one action is blue ---------- */
+.nav::before{content:"";position:absolute;inset:0 0 -14px 0;z-index:-1;pointer-events:none;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.nav .nav-cta{background:var(--accent);color:#fff;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.nav .nav-cta:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ---------- footer clocks, second pass: flags, a strip of the day, a slight tilt ---------- */
+.clocks{gap:14px}
+.clock{gap:8px;padding:14px 14px 13px;transition:transform .25s var(--ease)}
+.clock:nth-child(odd){transform:rotate(-1.6deg)}
+.clock:nth-child(even){transform:rotate(1.3deg) translateY(6px)}
+.clock:hover{transform:rotate(0) translateY(-4px)}
+.clock-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.clock .flag{font-size:18px;line-height:1}
+.day{position:relative;height:8px;border-radius:999px;background:linear-gradient(90deg,#141a18 0%,#141a18 20%,#c9d2cd 27%,#c9d2cd 77%,#141a18 92%)}
+.day .work{position:absolute;top:0;bottom:0;left:37.5%;width:37.5%;border-radius:999px;background:var(--accent)}
+.day .now{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;border:2.5px solid var(--ink)}
+.clock.home .day{background:linear-gradient(90deg,#141a18 0%,#141a18 20%,#fff3 27%,#fff3 77%,#141a18 92%)}
+.overlap{grid-column:2;margin:22px 0 0;font-size:14.5px;color:rgba(255,255,255,.86);max-width:44em}
+@media (max-width:900px){.overlap{grid-column:1;margin-top:0}.clock:nth-child(n){transform:none}}
+.overlap{margin-top:-26px}
+.foot-links{margin-top:clamp(26px,4vh,44px)}
+.foot-name{margin-top:clamp(30px,5vh,58px)}
+@media (max-width:900px){.overlap{margin-top:0}}
+
+/* ---------- clocks, third pass: a little sky instead of a bar. Sun by day, moon by night. ---------- */
+.sky{position:relative;height:32px;border-bottom:2px solid var(--ink);margin:2px 0 2px}
+.sky::before{content:"";position:absolute;inset:4px 6% 0;border:1.5px dashed rgba(20,26,24,.32);border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0}
+.orb{position:absolute;width:15px;height:15px;margin:0 0 -7px -7px;border-radius:50%;transition:left .6s,bottom .6s}
+.orb.sun{background:#ffb703;border:2px solid var(--ink);box-shadow:0 0 0 3px rgba(255,183,3,.28)}
+.clock.home .orb.sun{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.45)}
+.orb.moon{box-shadow:inset 5px -3px 0 0 var(--ink);transform:rotate(-20deg)}
+.tail-hat{position:fixed;left:0;top:0;z-index:30;width:34px;height:auto;pointer-events:none;opacity:0;transition:opacity .25s;will-change:transform}
+.tail-hat.on{opacity:1}
+
+.clock img.flag{display:block;width:24px;height:16px;object-fit:cover;border-radius:3px;border:1.5px solid var(--ink);flex:none}
+
+/* ---------- pointer companion ---------- */
+.tail{position:fixed;left:0;top:0;z-index:30;pointer-events:none;opacity:0;transition:opacity .25s;will-change:transform;color:var(--accent)}
+.tail.on{opacity:1}
+.tail img{display:block;width:34px;height:auto}
+.tail svg{display:block;width:28px;height:28px}
+.tail img.sq{width:44px;height:44px;margin:-4px 0 0 -4px}
+
+/* ---------- Motion owns these entrances when it is loaded ---------- */
+.mo .reveal,.mo .w>span{transition:none}
+.mo .case-panels [role=tabpanel]{animation:none}
+
+/* ---------- footer name letters, the swaying hat, and room above the name ---------- */
+.foot-name{margin-top:clamp(84px,12vh,128px)}
+.foot-name .ch{display:inline-block;transform-origin:50% 88%;cursor:default}
+html:not(.mo) .foot-name .ch{transition:color .2s,transform .25s}
+html:not(.mo) .foot-name .ch:hover{color:var(--tint);transform:rotate(var(--tilt))}
+.cap img{left:50%;margin-left:-.4em;transform:rotate(-9deg);transform-origin:50% 92%}
+.screen#top h1 .hot{display:inline-block}
+@media (max-width:900px){.foot-name{margin-top:64px}}
+
+/* ---------- straw-yellow second line; nav highlight that slides between links ---------- */
+.screen#top h1 .l2{color:#f6c65b}
+.nav nav{position:relative}
+.nav nav a{position:relative;z-index:1}
+.nav-ind{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:999px;background:var(--ink);opacity:0;pointer-events:none;will-change:transform}
+.nav nav.slide a:hover{background:none}
+.nav nav.slide a.on{color:var(--bg)}
+
+/* ---------- speed: no live blur over the moving canvas; idle loops run in CSS off the main thread ---------- */
+.nav::before{backdrop-filter:none;-webkit-backdrop-filter:none;-webkit-mask-image:none;mask-image:none;background:linear-gradient(color-mix(in srgb,var(--bg) 90%,transparent) 45%,transparent)}
+.foot-name .ch{transition:color .2s}
+@keyframes hat-sway{from{transform:rotate(-13deg)}to{transform:rotate(-5deg)}}
+@keyframes amp-rock{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes hat-nod{0%,24%,100%{transform:none}12%{transform:translateY(-2px) rotate(-10deg)}}
+@media (prefers-reduced-motion:no-preference){
+  .cap img{animation:hat-sway 2.4s ease-in-out infinite alternate}
+  .screen#top h1 .hot{animation:amp-rock 2.2s ease-in-out infinite alternate}
+  .logo img{animation:hat-nod 4.5s ease-in-out infinite}
+}
+
+/* keyboard focus must show on the blue footer too */
+.site-foot :focus-visible{outline-color:#fff}

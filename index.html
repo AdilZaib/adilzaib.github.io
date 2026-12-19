@@ -1,129 +1,270 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Adil Zaib</title>
-<meta name="description" content="Adil Zaib — software engineer and engineering lead. I work on direct-booking and property management technology for the vacation rental industry.">
-<meta property="og:title" content="Adil Zaib">
-<meta property="og:description" content="Software engineer and engineering lead.">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#FBFAF8;
-    --fg:#1c1b19;
-    --muted:#6b6862;
-    --faint:#e6e3dd;
-    --accent:#2f6f4f;
-    --maxw:620px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    background:var(--bg);color:var(--fg);
-    font-family:'JetBrains Mono',ui-monospace,monospace;
-    font-size:15px;line-height:1.7;
-    padding:0 24px;
-    -webkit-font-smoothing:antialiased;
-  }
-  .page{max-width:var(--maxw);margin:0 auto;padding:72px 0 90px}
-  a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--faint);transition:border-color .15s,color .15s}
-  a:hover{color:var(--accent);border-color:var(--accent)}
-
-  .head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
-  .head h1{font-family:'Newsreader',serif;font-weight:500;font-size:1.5rem;letter-spacing:-0.01em;border:none}
-  .head .role{color:var(--muted);font-size:.82rem}
-
-  .bio{margin-top:40px}
-  .bio p{font-family:'Newsreader',serif;font-size:1.19rem;line-height:1.6;color:#2a2824}
-  .bio p + p{margin-top:18px}
-  .bio a{border-bottom-color:#cfcabf}
-
-  .sec{margin-top:54px}
-  .sec > h2{
-    font-size:.74rem;font-weight:500;color:var(--muted);
-    letter-spacing:.06em;text-transform:lowercase;
-    padding-bottom:10px;border-bottom:1px solid var(--faint);margin-bottom:6px;
-  }
-
-  .row{display:flex;gap:18px;padding:15px 0;border-bottom:1px solid var(--faint);align-items:baseline}
-  .row:last-child{border-bottom:none}
-  .row .what{flex:1}
-  .row .what .t{font-family:'Newsreader',serif;font-size:1.12rem;color:var(--fg)}
-  .row .what .d{color:var(--muted);font-size:.84rem;margin-top:3px;line-height:1.55}
-  .row .side{color:var(--muted);font-size:.72rem;white-space:nowrap;text-align:right}
-
-  .empty{color:var(--muted);padding:16px 0 2px;font-family:'Newsreader',serif;font-style:italic;font-size:1.05rem}
-
-  .contact{margin-top:54px;padding-top:22px;border-top:1px solid var(--faint)}
-  .contact p{font-family:'Newsreader',serif;font-size:1.12rem;color:#2a2824;margin-bottom:14px}
-  .contact .links{display:flex;gap:20px;flex-wrap:wrap;font-size:.86rem}
-
-  footer{margin-top:56px;color:var(--muted);font-size:.72rem}
-
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  @media (prefers-reduced-motion:reduce){*{transition:none}}
-  @media(max-width:480px){
-    .page{padding:52px 0 70px}
-    .bio p{font-size:1.1rem}
-    .row .side{font-size:.68rem}
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adil Zaib | Head of Development at Boostly</title>
+<meta name="description" content="Adil Zaib is Head of Development at Boostly. Engineering notes on booking systems for short-term rentals: integrations, payments, reliability and applied AI.">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="fonts/sg-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="photo/chapter-0.jpg" fetchpriority="high">
+<link rel="canonical" href="https://adilzaib.com/">
+<meta name="author" content="Adil Zaib">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Adil Zaib">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://adilzaib.com/">
+<meta property="og:title" content="Adil Zaib | Head of Development at Boostly">
+<meta property="og:description" content="Adil Zaib is Head of Development at Boostly. Engineering notes on booking systems for short-term rentals: integrations, payments, reliability and applied AI.">
+<meta property="og:image" content="https://adilzaib.com/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Adil Zaib, drawn in dots, waving. Text: I build booking systems, lead the team and ship code.">
+<meta property="profile:first_name" content="Adil">
+<meta property="profile:last_name" content="Zaib">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Adil Zaib | Head of Development at Boostly">
+<meta name="twitter:description" content="Adil Zaib is Head of Development at Boostly. Engineering notes on booking systems for short-term rentals: integrations, payments, reliability and applied AI.">
+<meta name="twitter:image" content="https://adilzaib.com/og.jpg">
+<meta name="twitter:image:alt" content="Adil Zaib, drawn in dots, waving. Text: I build booking systems, lead the team and ship code.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="me" href="https://www.linkedin.com/in/adil-zaib">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://adilzaib.com/#website","url":"https://adilzaib.com/","name":"Adil Zaib","alternateName":"adilzaib.com","inLanguage":"en","publisher":{"@id":"https://adilzaib.com/#person"}},{"@type":"ProfilePage","@id":"https://adilzaib.com/#profilepage","url":"https://adilzaib.com/","name":"Adil Zaib | Head of Development at Boostly","description":"Adil Zaib is Head of Development at Boostly. Engineering notes on booking systems for short-term rentals: integrations, payments, reliability and applied AI.","isPartOf":{"@id":"https://adilzaib.com/#website"},"inLanguage":"en","dateCreated":"2026-12-19T00:00:00+05:00","dateModified":"2026-12-19T00:00:00+05:00","primaryImageOfPage":{"@type":"ImageObject","url":"https://adilzaib.com/og.jpg","width":1200,"height":630},"mainEntity":{"@id":"https://adilzaib.com/#person"}},{"@type":"Person","@id":"https://adilzaib.com/#person","name":"Adil Zaib","url":"https://adilzaib.com/","image":"https://adilzaib.com/photo/chapter-0.jpg","jobTitle":"Head of Development","description":"Head of Development at Boostly. Builds booking systems for short-term rentals, leads the engineering team and still writes code.","worksFor":{"@type":"Organization","name":"Boostly"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Agriculture, Faisalabad"},"homeLocation":{"@type":"Country","name":"Pakistan"},"knowsAbout":["Booking systems","Short-term rental software","Property management system integrations","Direct booking websites","Payments","Laravel","PHP","WordPress","Engineering leadership","Applied AI"],"sameAs":["https://www.linkedin.com/in/adil-zaib"]},{"@type":"FAQPage","@id":"https://adilzaib.com/#faq","url":"https://adilzaib.com/","isPartOf":{"@id":"https://adilzaib.com/#website"},"mainEntity":[{"@type":"Question","name":"Can a host take direct bookings without leaving their PMS?","acceptedAnswer":{"@type":"Answer","text":"Usually, yes. The booking is created in the PMS through its API, so the calendar, the team and the channel manager see it like any other reservation."}},{"@type":"Question","name":"Why can't an Airbnb-only host take direct bookings the same way?","acceptedAnswer":{"@type":"Answer","text":"Airbnb doesn't allow third parties to create bookings outside its channel-manager partners. The usual alternative for Airbnb-only hosts is an enquiry flow: the guest asks, and the host replies by email or WhatsApp."}},{"@type":"Question","name":"Can guests pay in their own currency?","acceptedAnswer":{"@type":"Answer","text":"Often, yes. Where the setup supports it, the guest sees and pays in their own currency and the PMS receives the reservation in the host's."}},{"@type":"Question","name":"Does live PMS data slow a website down?","acceptedAnswer":{"@type":"Answer","text":"It should not. Listing content can be cached on the site and refreshed when something changes, so pages do not wait on the PMS."}}]}]}</script>
+<link rel="stylesheet" href="styles.css?v=36">
 </head>
 <body>
-<main class="page">
+<a class="skip" href="#main">Skip to content</a>
 
-  <div class="head">
-    <h1>Adil Zaib</h1>
-    <span class="role">Software engineer · Pakistan</span>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="nav-name logo" href="#top" aria-label="AZ, Adil Zaib, back to top"><img src="photo/hat-icon-sm.png" alt="" width="38" height="22"><span>AZ</span></a>
+  <nav aria-label="Sections">
+    <a href="#engineering">Engineering</a>
+    <a href="#rentals">Direct booking</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-solid nav-cta" href="#contact">Say hello</a>
+</header>
+
+<main id="main">
+
+<section class="screen" id="top" data-scene="0">
+  <div class="col">
+    <h1 class="split"><span class="l1">I build booking systems,</span> <span class="l2">lead the team <b class="hot">&amp;</b> ship code.</span></h1>
+    <p class="lede reveal">Adil Zaib, Head of Development at Boostly. On the team since 2022.</p>
   </div>
-
-  <div class="bio">
-    <p>I'm an engineer who leads a small team building direct-booking and property management technology for short-term rentals. Most of my work lives in the seams between systems — taking a dozen platforms that each think they're the source of truth and getting them to agree.</p>
-    <p>I still write code every day, and I'm drawn to the parts most people avoid: the sync that can't afford to be wrong, the integration with bad documentation and worse edge cases, the infrastructure you only notice when it breaks. Reliable and boring is the goal.</p>
-    <p>Outside work I build AI side projects to find out where agents actually pull their weight instead of just demoing well. I write about what I learn as I go.</p>
+</section>
+<section class="screen" data-scene="1">
+  <div class="col">
+    <p class="when reveal">2017</p>
+    <h2 class="split">A master's in computer science.</h2>
+    <p class="lede reveal">University of Agriculture, Faisalabad. Where I learned how systems are meant to work on paper.</p>
   </div>
+</section>
+<section class="screen" data-scene="2">
+  <div class="col">
+    <p class="when reveal">2018</p>
+    <h2 class="split">Then two years on the operations floor.</h2>
+    <p class="lede reveal">Distribution at Coca-Cola, then operations supervisor running a team in Faisalabad. It taught me how software looks from the side of the people who have to use it.</p>
+  </div>
+</section>
+<section class="screen" data-scene="3">
+  <div class="col">
+    <p class="when reveal">2020</p>
+    <h2 class="split">Freelancing, one client at a time.</h2>
+    <p class="lede reveal">WordPress, Laravel and booking-system work for e-commerce and hospitality clients. One of those contracts became my next job.</p>
+  </div>
+</section>
+<section class="screen" data-scene="4">
+  <div class="col">
+    <p class="when reveal">2022</p>
+    <h2 class="split">Senior Software Engineer at Boostly.</h2>
+    <p class="lede reveal">I joined to build the booking and integration code hands-on. About a year and a half later I was promoted to lead the team.</p>
+  </div>
+</section>
+<section class="screen" data-scene="5">
+  <div class="col">
+    <p class="when reveal">2023 to now</p>
+    <h2 class="split">Head of Development at Boostly.</h2>
+    <p class="lede reveal"><span class="wide">I lead the engineering team. We build software that connects property management systems to hosts' own booking websites. I still write code, and I review the team's work by running it.</span><span class="phone">I lead the engineering team. We connect property systems to hosts' own booking websites, and I still write code.</span></p>
+  </div>
+</section>
+<section class="panel" id="engineering">
+  <div class="inner">
+    <h2 class="split">Engineering notes.</h2>
+    <p class="sub reveal">Four problems that come up when you connect booking systems, and how to handle each. Written for engineers who run into the same ones.</p>
+    <div class="cases reveal">
+      <div class="case-tabs" role="tablist" aria-label="Engineering notes" aria-orientation="vertical">
+        <button role="tab" aria-selected="true" aria-controls="case-0" id="tab-0">When a sync is stale but every metric says healthy</button>
+        <button role="tab" aria-selected="false" aria-controls="case-1" id="tab-1" tabindex="-1">Rate-limit counters that lock themselves out</button>
+        <button role="tab" aria-selected="false" aria-controls="case-2" id="tab-2" tabindex="-1">Never charging a guest for a stay that doesn't exist</button>
+        <button role="tab" aria-selected="false" aria-controls="case-3" id="tab-3" tabindex="-1">Letting AI read a business without letting it change anything</button>
+      </div>
 
-  <section class="sec">
-    <h2>how i help rental owners</h2>
-    <div class="row"><div class="what"><div class="t">Your own direct-booking site</div><div class="d">A booking website that's yours — guests reserve and pay directly, so you're not handing a cut of every stay to the big platforms.</div></div><div class="side">Direct bookings</div></div>
-    <div class="row"><div class="what"><div class="t">Your listings, synced in one place</div><div class="d">Connected to the property management system you already use, so calendars, rates and availability stay right everywhere without double work.</div></div><div class="side">PMS integration</div></div>
-    <div class="row"><div class="what"><div class="t">More revenue you keep</div><div class="d">Fewer commissions, a guest relationship you own, and a site that's fast and reliable through peak season.</div></div><div class="side">Less OTA reliance</div></div>
-  </section>
+      <div class="case-panels">
+        <div role="tabpanel" id="case-0" aria-labelledby="tab-0">
+          <p class="case-meta">Distributed job scheduling. Laravel queues, MySQL, Redis.</p>
+          <dl>
+            <dt>The trap</dt>
+            <dd>A sync job can report success while the data it owns goes stale. Status, error counts and backoff all look clean when the job is simply not picked often enough, so no alert fires.</dd>
+            <dt>The approach</dt>
+            <dd>Measure freshness, not job health: alert on the age of the oldest record. Check that priority rules cannot starve low-priority work, and that any rescue path sorts by the same key it repairs.</dd>
+            <dt>The rule</dt>
+            <dd>Give time-critical data its own lane and workers, set by configuration, with a watchdog on record age. A new integration should inherit that with no new code.</dd>
+          </dl>
+        </div>
+        <div role="tabpanel" id="case-1" aria-labelledby="tab-1" hidden>
+          <p class="case-meta">OAuth and third-party API limits. Token refresh, Redis counters.</p>
+          <dl>
+            <dt>The trap</dt>
+            <dd>Some providers allow only a handful of token exchanges a day. A counter that renews its own expiry on every success never resets, so it creeps up to the cap and tokens start expiring.</dd>
+            <dt>The approach</dt>
+            <dd>Anchor the window to its first use so it cannot ratchet. Reserve the last slot for scheduled renewals, and treat a budget refusal as a deferral, not an error that pages someone.</dd>
+            <dt>The rule</dt>
+            <dd>Credentials should renew inside their window, and the alert threshold should be set per provider, so healthy tokens never raise false alarms.</dd>
+          </dl>
+        </div>
+        <div role="tabpanel" id="case-2" aria-labelledby="tab-2" hidden>
+          <p class="case-meta">Payments and booking consistency. Stripe, PMS reservation APIs.</p>
+          <dl>
+            <dt>The trap</dt>
+            <dd>Each PMS creates reservations differently, and some create endpoints don't check availability at all. A naive checkout can take money for a double booking.</dd>
+            <dt>The approach</dt>
+            <dd>Authorise the card, create the reservation, then capture. Where a system cannot guarantee availability, keep it read-only instead of guessing.</dd>
+            <dt>The rule</dt>
+            <dd>A guest is only charged after the PMS has accepted the reservation, and the payment is written back where the host's accounting expects it.</dd>
+          </dl>
+        </div>
+        <div role="tabpanel" id="case-3" aria-labelledby="tab-3" hidden>
+          <p class="case-meta">Applied AI. MCP, OAuth with PKCE, RAG.</p>
+          <dl>
+            <dt>The trap</dt>
+            <dd>Hosts want to ask an assistant about revenue, bookings and reviews, but the same data holds guest details and payments.</dd>
+            <dt>The approach</dt>
+            <dd>Give the assistant read-only tools, standard OAuth with PKCE, strict per-account scoping and a spend budget, with checks around anything an agent does.</dd>
+            <dt>The rule</dt>
+            <dd>Make the unsafe thing impossible in the data model, not just forbidden in the prompt. A read across accounts should have no path to succeed.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
 
-  <section class="sec">
-    <h2>what i'm working on</h2>
-    <div class="row"><div class="what"><div class="t">A multi-platform booking engine</div><div class="d">Connecting many property management systems into one backend that powers direct-booking sites for hundreds of clients.</div></div><div class="side">Laravel · APIs</div></div>
-    <div class="row"><div class="what"><div class="t">AI tooling for a lean team</div><div class="d">Agents, retrieval, and an MCP layer that take routine work off a small engineering team.</div></div><div class="side">Python · LLMs</div></div>
-    <div class="row"><div class="what"><div class="t">Infrastructure at scale</div><div class="d">Containers, pipelines, and the day-to-day of keeping a large fleet of client sites healthy.</div></div><div class="side">Docker · CI/CD</div></div>
-  </section>
+    <h3 class="reveal">How our team works</h3>
+    <div class="principles">
+      <div class="reveal"><h4>Measure, don't reason.</h4><p>Bugs that passed careful code review were caught within minutes of running against real data. We verify by running.</p></div>
+      <div class="reveal"><h4>Review by running the code.</h4><p>Pull requests are merged into a throwaway tree with everything else in flight, and the suite runs there.</p></div>
+      <div class="reveal"><h4>Ship the tolerant side first.</h4><p>When two systems change together, the consumer that accepts both shapes ships first. Deploy order is part of the design.</p></div>
+      <div class="reveal"><h4>Write the rule down where the code lives.</h4><p>Hard-won knowledge goes into the repository, so the next engineer, or the next AI agent, doesn't undo a fix.</p></div>
+    </div>
 
-  <section class="sec">
-    <h2>projects</h2>
-    <div class="row"><div class="what"><div class="t">Multi-PMS data platform</div><div class="d">The core of my current work — aggregating listings and availability across the property ecosystem into direct-booking websites built for real traffic and messy upstream data.</div></div><div class="side">Laravel<br>Redis · REST</div></div>
-    <div class="row"><div class="what"><div class="t">Agentic AI tooling</div><div class="d">Internal tools using AI agents and the Model Context Protocol, with retrieval over our own data, to automate the repetitive parts of building and supporting the platform.</div></div><div class="side">Python<br>MCP · RAG</div></div>
-    <div class="row"><div class="what"><div class="t">Fleet infrastructure</div><div class="d">Deployment and reliability for hundreds of client WordPress sites — containerized services and automated pipelines across cloud hosts.</div></div><div class="side">Docker<br>AWS · DO</div></div>
-  </section>
+    <h3 class="reveal">What we build with</h3>
+    <div class="tools">
+      <div class="reveal"><h4>Backend</h4><p>Laravel, PHP 8, MySQL, Redis, queues and workers, REST APIs, webhooks with HMAC signing</p></div>
+      <div class="reveal"><h4>Integrations</h4><p>PMS and channel APIs, OAuth 2, Stripe, GoHighLevel, iCal, XML and JSON partner APIs</p></div>
+      <div class="reveal"><h4>Frontend</h4><p>WordPress plugin development, Alpine.js, Vue 3, Next.js, MapLibre, Three.js</p></div>
+      <div class="reveal"><h4>AI and infrastructure</h4><p>MCP, RAG, agentic workflows, Claude API, AWS, DigitalOcean, Docker, CI/CD, Sentry</p></div>
+    </div>
 
-  <section class="sec">
-    <h2>writing</h2>
-    <p class="empty">Notes on the engineering problems I'm working through — coming soon.</p>
-  </section>
+  </div>
+</section>
+<section class="screen" data-scene="6">
+  <div class="col">
+    <p class="when reveal">Direct booking</p>
+    <h2 class="split">How a direct booking works.</h2>
+    <p class="lede reveal">A plain walk through what happens between a guest pressing Book and the reservation landing in the host's calendar.</p>
+  </div>
+</section>
+<section class="panel" id="rentals">
+  <div class="inner">
+    <h3 class="reveal">What happens in a direct booking</h3>
+    <div class="steps-grid offers">
+      <div class="reveal"><h4>The booking happens on the host's own site</h4><p>Search, property pages and checkout sit on the host's website, with prices and availability read from the PMS.</p></div>
+      <div class="reveal"><h4>Payments that go to the host</h4><p>Guests pay in their own currency, the PMS receives the booking in the host's currency, and the payment is recorded where the accounts expect it.</p></div>
+      <div class="reveal"><h4>Calendars that stay right</h4><p>Availability comes from the PMS and is refreshed often, so a guest cannot book dates that have gone.</p></div>
+      <div class="reveal"><h4>Guest details in one place</h4><p>Details from each booking are kept in a single contact record, so the host knows who has stayed before.</p></div>
+      <div class="reveal span"><h4>AI with read-only access</h4><p>An assistant that answers questions about bookings and reviews should be built to read data and not change it.</p></div>
+    </div>
 
-  <div class="contact">
-    <p>Say hello.</p>
-    <div class="links">
-      <a href="mailto:adil.zaib418@gmail.com">Email</a>
-      <a href="https://www.linkedin.com/in/adil-zaib/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/AdilZaib" target="_blank" rel="noopener">GitHub</a>
+    <h3 class="reveal">Common questions about direct booking</h3>
+    <div class="faq reveal">
+      <details>
+        <summary>Can a host take direct bookings without leaving their PMS?</summary>
+        <p>Usually, yes. The booking is created in the PMS through its API, so the calendar, the team and the channel manager see it like any other reservation.</p>
+      </details>
+      <details>
+        <summary>Why can't an Airbnb-only host take direct bookings the same way?</summary>
+        <p>Airbnb doesn't allow third parties to create bookings outside its channel-manager partners. The usual alternative for Airbnb-only hosts is an enquiry flow: the guest asks, and the host replies by email or WhatsApp.</p>
+      </details>
+      <details>
+        <summary>Can guests pay in their own currency?</summary>
+        <p>Often, yes. Where the setup supports it, the guest sees and pays in their own currency and the PMS receives the reservation in the host's.</p>
+      </details>
+      <details>
+        <summary>Does live PMS data slow a website down?</summary>
+        <p>It should not. Listing content can be cached on the site and refreshed when something changes, so pages do not wait on the PMS.</p>
+      </details>
+    </div>
+
+  </div>
+</section>
+<section class="screen" data-scene="7">
+  <div class="col">
+    <p class="when reveal">Right now</p>
+    <h2 class="split">Putting AI to work, safely.</h2>
+    <p class="lede reveal"><span class="wide">Most of what I am learning right now is about AI assistants for small hospitality businesses: ones that answer plain questions about bookings and reviews, and are built to read data, not change it.</span><span class="phone">Right now I am learning how to build AI assistants for small hospitality businesses that read data and never change it.</span></p>
+  </div>
+</section>
+<section class="screen" data-scene="8">
+  <div class="col">
+    <p class="when reveal">Next</p>
+    <h2 class="split">Making AI useful for small hospitality teams.</h2>
+    <p class="lede reveal">That is what I want to get better at over the next few years, and I will share what I learn along the way.</p>
+  </div>
+</section>
+<section class="screen contact" id="contact" data-scene="9">
+  <div class="col">
+    <h2 class="split">Working on the same kind of problems? I'm happy to compare notes.</h2>
+    <a class="mail reveal" href="mailto:adil.zaib418@gmail.com">adil.zaib418@gmail.com</a>
+    <div class="actions reveal">
+      <button class="btn btn-line" type="button" id="copy" data-address="adil.zaib418@gmail.com">Copy address</button>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/adil-zaib" rel="noopener">LinkedIn</a>
     </div>
   </div>
-
-  <footer>© 2026 Adil Zaib</footer>
+</section>
 
 </main>
+
+<footer class="panel site-foot" id="footer">
+  <div class="inner">
+    <div class="foot-top">
+      <h2>Based in Pakistan. <span>I work at Boostly, a UK company, on hours that overlap with the UK, Europe and the US.</span></h2>
+      <ul class="clocks" id="clocks" aria-label="Local time where I work"></ul>
+    </div>
+    <div class="foot-links">
+      <a class="pill" href="https://www.linkedin.com/in/adil-zaib" rel="noopener">LinkedIn</a>
+      <a class="pill" href="#contact">Say hello</a>
+      <a class="pill top" href="#top">Back to top</a>
+    </div>
+    <p class="foot-name" aria-hidden="true"><span class="cap">A<img src="photo/hat.webp" alt="" width="720" height="367" loading="lazy" decoding="async"></span>dil Zaib</p>
+    <div class="foot-base">
+      <span>&copy; 2026 Adil Zaib</span>
+      <span>A personal site. I don't take on freelance or contract work. For anything about Boostly, please contact Boostly directly. Views are my own.</span>
+    </div>
+  </div>
+</footer>
+
+
+<script defer src="lib/motion.js?v=15.0.3"></script>
+<script type="module" src="main.js?v=36"></script>
+<script type="module" src="portrait.js?v=36"></script>
 </body>
 </html>
