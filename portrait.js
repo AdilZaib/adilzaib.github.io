@@ -39,12 +39,12 @@ const TUNE = { paper: 0.08, gamma: 1.5, detail: 1.0, body: 0.3, size: 0.58, eyes
 const WORDS = [['booked', 'check-in', 'synced', 'calendar', 'paid', 'channel sync', 'shipped', 'deposit', 'webhook', 'iCal'], ['big-O', 'B-tree', 'TCP/IP'], ['dispatch', 'rota', 'stock count'], ['invoice sent', 'deploy', 'revision 2'], ['refactor', 'unit test', 'release'],
   ['PR review', 'sync ok', 'queue:work'], ['free dates', 'booked', 'check-in'], ['read-only', 'MCP', 'RAG'], ['mentor', 'ship', 'learn'], ['say hello', '200 OK']];
 const wcache = new Map();
-function wordPts(text, F) {
+function wordPts(text, F, st) {
   const c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true });
   const font = `800 ${F}px "Schibsted Grotesk", system-ui, sans-serif`; g.font = font;
   const w = Math.ceil(g.measureText(text).width) + 8, h = Math.ceil(F * 1.5); c.width = w; c.height = h;
   g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w / 2, h / 2);
-  const d = g.getImageData(0, 0, w, h).data, pts = [], st = 1.45;
+  const d = g.getImageData(0, 0, w, h).data, pts = [];
   for (let y = 0; y < h; y += st) for (let x = 0; x < w; x += st) if (d[(Math.floor(y) * w + Math.floor(x)) * 4 + 3] > 120) pts.push(x - w / 2 + rnd() * 1.1, y - h / 2 + rnd() * 1.1);
   // shuffle pairs so a capped word thins evenly instead of losing its bottom rows
   for (let i = pts.length / 2 - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); let t = pts[i * 2]; pts[i * 2] = pts[j * 2]; pts[j * 2] = t; t = pts[i * 2 + 1]; pts[i * 2 + 1] = pts[j * 2 + 1]; pts[j * 2 + 1] = t; }
@@ -177,10 +177,14 @@ function frame(now) {
   cost += (performance.now() - t0 - cost) * 0.1;
   if (!idle && gap < 250) lag += (gap - lag) * 0.1;
   if (++ticks % 20 === 0) {
-    if (cost > 12 || lag > 21) q = Math.max(0.4, q - 0.08); else if (cost < 9.5 && lag < 18.5 && q < 1) q = Math.min(1, q + 0.03);
+    // on phones the ink buffer makes drawing cost the whole story; a browser capped at 30 fps (low power mode) must not thin the sketch
+    const slow = narrow ? cost > 11 : cost > 12 || lag > 21, fast = narrow ? cost < 8 : cost < 9.5 && lag < 18.5;
+    if (slow) q = Math.max(0.4, q - 0.08); else if (fast && q < 1) q = Math.min(1, q + 0.03);
     window.__pf = { cost: +cost.toFixed(2), lag: +lag.toFixed(1), q: +q.toFixed(2), n: N };
   }
 }
+const PHONE_INK = 1.28;
+let ink = null, outImg = null, out32 = null, inkW = 0, inkH = 0;
 function draw(now, tg) {
   const dt = Math.min(0.05, (now - last) / 1000), step = dt * 60; last = now;
   if (!reduce) clock += dt;
@@ -207,15 +211,15 @@ function draw(now, tg) {
   const by = under ? vh - box - 14 : vh * 0.53 - box / 2;
 
   const { x, y, sx, sy, sp, s1, c1, s2, c2 } = dots, { hx, hy, sz } = sets[k] || dots;
-  const R = narrow ? 60 : 95, unit = Math.max(1, (box / 640) * dpr * 1.7);
+  const R = narrow ? 60 : 95, unit = Math.max(1, (box / 640) * dpr * 1.7) * (narrow ? PHONE_INK : 1);
   // the word being written, if any: the last `wn` dots (dot order is random, so they come from all over the portrait)
   let wp = null, wn = 0, wcx = 0, wcy = 0, wt = 0, whalf = 0;
   if (!reduce && settle > 0.97 && document.fonts.check('800 20px "Schibsted Grotesk"')) {
     const T = 7.5, n = Math.floor(clock / T); wt = clock - n * T;
     if (wt > 0.5 && wt < 6) {
-      const list = WORDS[k], text = list[n % list.length], F = Math.max(18, Math.round(box * (narrow ? 0.085 : 0.078))), key = text + F;
-      let wc = wcache.get(key); if (!wc) { wc = wordPts(text, F); wcache.set(key, wc); }
-      wp = wc.pts; whalf = wc.half; wn = Math.min(narrow ? 2200 : 4200, wp.length / 2);
+      const list = WORDS[k], text = list[n % list.length], F = Math.max(18, Math.round(box * (narrow ? 0.085 : 0.078))), key = text + F + (narrow ? 'n' : 'w');
+      let wc = wcache.get(key); if (!wc) { wc = wordPts(text, F, narrow ? 0.85 : 1.45); wcache.set(key, wc); }
+      wp = wc.pts; whalf = wc.half; wn = Math.min(narrow ? 3600 : 4200, wp.length / 2);
       const heroWide = k === 0 && !narrow, right = n % 2 === 1;
       wcx = bx + box * (heroWide ? (right ? 1.36 : -0.36) : 0.84);
       wcx = Math.min(vw - whalf - 14, Math.max((narrow || under ? 14 : colEnd + 14) + whalf, wcx));
@@ -227,6 +231,9 @@ function draw(now, tg) {
   if (wn || settle <= 0.97) calm = clock + 1.6;
   idle = clock > calm && (px < bx - R || px > bx + box + R || py < by - R || py > by + box + R);
   ctx.fillStyle = '#1b201e';
+  const soft = narrow && !window.__hard, W = canvas.width, H = canvas.height;
+  let minX = W, minY = H, maxX = 0, maxY = 0;
+  if (soft && (!ink || inkW !== W || inkH !== H)) { ink = new Float32Array(W * H); outImg = ctx.createImageData(W, H); out32 = new Uint32Array(outImg.data.buffer); inkW = W; inkH = H; }
   for (let i = i0; i < N; i++) {
     let tx = bx + hx[i] * box + sx[i] * scatter * box, ty = by + hy[i] * box + sy[i] * scatter * box;
     if (i >= w0) { const j = i - w0, f = j / wn; if (wt > 0.5 + f * 0.9 && wt < 5.1 + f * 0.9) { tx = wcx + wp[j * 2]; ty = wcy + wp[j * 2 + 1]; } }
@@ -235,7 +242,24 @@ function draw(now, tg) {
     if (!reduce) { tx += sA * c1[i] + cA * s1[i]; ty += cB * c2[i] - sB * s2[i]; } // faint living shimmer
     if (reduce) { x[i] = tx; y[i] = ty; } else { const kf = Math.min(1, sp[i] * step); x[i] += (tx - x[i]) * kf; y[i] += (ty - y[i]) * kf; }
     const size = sz[i] * grow;
-    ctx.fillRect(x[i] * dpr, y[i] * dpr, size, size);
+    if (!soft) { ctx.fillRect(x[i] * dpr, y[i] * dpr, size, size); continue; }
+    // phones: add the dot's coverage to the ink buffer (same anti-aliased square, no draw call)
+    const X = x[i] * dpr, Y = y[i] * dpr, X1 = X + size, Y1 = Y + size;
+    if (X < 0 || Y < 0 || X1 >= W || Y1 >= H) continue;
+    const xa = X | 0, ya = Y | 0, xb = Math.ceil(X1), yb = Math.ceil(Y1);
+    if (xa < minX) minX = xa; if (xb > maxX) maxX = xb; if (ya < minY) minY = ya; if (yb > maxY) maxY = yb;
+    for (let qy = ya; qy < yb; qy++) {
+      const cy = (qy + 1 < Y1 ? qy + 1 : Y1) - (qy > Y ? qy : Y), row = qy * W;
+      for (let qx = xa; qx < xb; qx++) {
+        const v = ink[row + qx] + ((qx + 1 < X1 ? qx + 1 : X1) - (qx > X ? qx : X)) * cy * 255;
+        ink[row + qx] = v > 255 ? 255 : v;
+      }
+    }
+  }
+  if (soft && maxX > minX) {
+    // one pass turns ink into pixels and empties the buffer; one call puts them on the canvas
+    for (let qy = minY; qy < maxY; qy++) { const row = qy * W; for (let qx = minX; qx < maxX; qx++) { const v = ink[row + qx]; out32[row + qx] = v ? (v << 24) | 0x1e201b : 0; ink[row + qx] = 0; } }
+    ctx.putImageData(outImg, 0, 0, minX, minY, maxX - minX, maxY - minY);
   }
 
   if (settle < 0.01) return;
