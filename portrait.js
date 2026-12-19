@@ -145,13 +145,21 @@ function build(img) {
 }
 // the other chapters are sampled one at a time in idle moments, nearest chapter first, so loading never stalls a frame
 let pumping = false;
-const later = window.requestIdleCallback ? (fn) => requestIdleCallback(fn, { timeout: 600 }) : (fn) => setTimeout(fn, 60);
+const later = window.requestIdleCallback ? (fn) => requestIdleCallback(fn, { timeout: 600 }) : (fn) => setTimeout(fn, 200);
+// touch screens: the page scrolls on the compositor, and every canvas frame drawn meanwhile makes that scroll stutter.
+// So nothing is drawn while the page is moving; the portrait re-forms for the new slide once it comes to rest.
+const touch = matchMedia('(hover:none) and (pointer:coarse)');
+let lastY = scrollY, movedAt = -1e9, held = false;
 function pump() {
   if (pumping || !dots) return;
   const here = Math.round(s), todo = Object.keys(extra).filter((k) => !sets[k]).sort((a, b) => Math.abs(a - here) - Math.abs(b - here));
   if (!todo.length) return;
   pumping = true;
-  later(() => { pumping = false; const k = todo[0]; if (dots && !sets[k]) sets[k] = sample(extra[k], N); pump(); });
+  later(() => {
+    pumping = false;
+    if (touch.matches && performance.now() - movedAt < 400) { setTimeout(pump, 400); return; } // never sample mid-scroll
+    const k = todo[0]; if (dots && !sets[k]) sets[k] = sample(extra[k], N); pump();
+  });
 }
 
 let s = target(), px = -9999, py = -9999, last = performance.now(), clock = 0, intro = reduce ? 1 : 0;
@@ -175,7 +183,17 @@ function strokePath(pts, bx, by, box, progress, wob) {
 let lastDraw = 0, idle = false, calm = 0, covered = false, cost = 0, lag = 16, q = 1, ticks = 0;
 function frame(now) {
   requestAnimationFrame(frame);
-  const tg = target(), gap = now - lastDraw;
+  const tg = target();
+  if (touch.matches && !reduce) {
+    const yNow = scrollY;
+    if (yNow !== lastY) { lastY = yNow; movedAt = now; }
+    const moving = now - movedAt < 120, far = Math.abs(tg - s) > 0.5;
+    const hold = moving && far; // the slide under the portrait has changed: fade the old one out (opacity only, no drawing)
+    if (hold !== held) { held = hold; canvas.classList.toggle('hold', hold); }
+    if (moving) { last = now; return; }
+    if (far) s = tg + (s < tg ? -0.45 : 0.45); // at rest: start loose and gather into the slide that is on screen
+  }
+  const gap = now - lastDraw;
   if (gap < 11 || (idle && gap < 30 && Math.abs(tg - s) < 0.002)) return;
   lastDraw = now;
   const t0 = performance.now();

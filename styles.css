@@ -496,3 +496,8 @@ section[tabindex="-1"]:focus,main[tabindex="-1"]:focus,footer[tabindex="-1"]:foc
 section.panel{min-height:100vh;display:flex;align-items:center}
 section.panel>.inner{width:100%}
 @media (max-width:900px),(hover:none) and (pointer:coarse){section.panel{min-height:100lvh}}
+
+/* touch: the portrait fades while the page is moving to another slide and re-forms at rest (see portrait.js) */
+#scene{transition:opacity .2s linear}
+#scene.hold{opacity:0}
+@media (prefers-reduced-motion:reduce){#scene{transition:none}}
