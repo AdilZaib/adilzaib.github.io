@@ -541,6 +541,8 @@ section.panel>.inner{width:100%}
   .clock{padding:.875rem}
   .clock img.flag{width:1.5rem;height:1rem}
   .foot-name{font-size:min(22.2vw,20.1rem,31vh)}
+  .panel .photos,.panel .pms,.panel .faq{max-width:47.5rem}
+  .faq summary::after{font-size:1.375rem}
 }
 @media (min-width:1900px){.voy{zoom:1.3}}
 @media (min-width:2400px){.voy{zoom:1.55}}
