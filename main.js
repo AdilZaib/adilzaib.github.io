@@ -83,11 +83,12 @@ copyBtn.addEventListener('click', async () => {
 /* ---------- timeline scrolling: one scroll gesture moves one full screen ---------- */
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const stops = [...document.querySelectorAll('.screen, .panel')];
-  let moving = false, rested = 0;
+  let moving = false, rested = 0, run = 0;
   const glide = (to) => {
     moving = true;
-    const from = scrollY, t0 = performance.now(), dur = reduce ? 0 : 950;
+    const from = scrollY, t0 = performance.now(), dur = reduce ? 0 : 950, id = ++run;
     const step = (now) => {
+      if (id !== run) return; // a newer glide took over
       const p = dur ? Math.min(1, (now - t0) / dur) : 1, e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
       scrollTo({ top: from + (to - from) * e, behavior: 'instant' });
       if (p < 1) requestAnimationFrame(step); else { moving = false; rested = performance.now(); }
@@ -108,6 +109,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     glide(Math.max(0, Math.min(to, document.documentElement.scrollHeight - vh)));
     return true;
   };
+  // in-page links and the section guide (extras.js) travel with the same glide, so they never fight the wheel
+  window.__glideTo = (y) => glide(Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight)));
   addEventListener('wheel', (e) => {
     if (e.ctrlKey) return; // pinch zoom
     // while gliding, and for a moment after, swallow the tail of the same gesture
@@ -270,7 +273,7 @@ if (M) {
       shown = true;
     };
     const hide = () => { shown = false; links.forEach((l) => l.classList.remove('on')); M.animate(ind, { opacity: 0 }, { duration: 0.18 }); };
-    links.forEach((a) => { a.addEventListener('pointerenter', () => go(a)); a.addEventListener('focus', () => go(a)); a.addEventListener('blur', hide); });
+    links.forEach((a) => { a.addEventListener('pointerenter', () => go(a)); a.addEventListener('focus', () => go(a)); a.addEventListener('blur', () => { if (!a.matches(':hover')) hide(); }); }); // a clicked link hands focus to its section while the pointer is still on it
     nav.addEventListener('pointerleave', hide);
   }
 }

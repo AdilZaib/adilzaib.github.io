@@ -229,7 +229,7 @@ function draw(now, tg) {
       wp = wc.pts; whalf = wc.half; wn = Math.min(narrow ? 3600 : 4200, wp.length / 2);
       const heroWide = k === 0 && !narrow, right = n % 2 === 1;
       wcx = bx + box * (heroWide ? (right ? 1.36 : -0.36) : 0.84);
-      wcx = Math.min(vw - whalf - 14, Math.max((narrow || under ? 14 : colEnd + 14) + whalf, wcx));
+      wcx = Math.min(vw - whalf - 14, Math.max((narrow || under ? (heroWide ? 48 : 14) : colEnd + 14) + whalf, wcx)); // 48: clear of the section guide on the left edge
       wcy = by + box * (heroWide ? (n % 4 > 1 ? 0.62 : 0.3) : 0.08);
     }
   }

@@ -211,8 +211,8 @@ p{color:var(--soft)}
 
 /* ---------- timeline scrolling: every scroll lands on a full screen ---------- */
 /* touch screens snap natively; mouse and trackpad are handled in main.js so one scroll always moves one screen */
-@media (hover:none) and (pointer:coarse){html{scroll-snap-type:y mandatory}}
-.screen{min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always}
+@media (hover:none) and (pointer:coarse){html{scroll-snap-type:y proximity}}
+.screen{min-height:100dvh;scroll-snap-align:start}
 /* the long content sections snap at their top, then scroll freely inside */
 .panel{scroll-snap-align:start}
 @media (max-width:900px){.screen{min-height:100dvh}}
@@ -374,3 +374,125 @@ html:not(.mo) .foot-name .ch:hover{color:var(--tint);transform:rotate(var(--tilt
   #scene{bottom:auto;height:100lvh}
 }
 .snap-end{position:absolute;left:0;bottom:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:end}
+
+/* ---------- in-page jumps: the section takes focus without drawing a ring around the whole screen ---------- */
+section[tabindex="-1"]:focus,main[tabindex="-1"]:focus,footer[tabindex="-1"]:focus{outline:none}
+
+/* ---------- signature: the name signs itself beside the portrait on the first slide (extras.js) ---------- */
+.sig-layer{position:absolute;top:0;left:0;width:100%;height:0;z-index:5;pointer-events:none;transition:opacity .3s ease}
+.sig-layer.sig-away{opacity:0}
+.sig-probe{position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none}
+.sig{position:absolute;left:0;top:0}
+.sig-tilt{position:relative;display:inline-block;transform:rotate(-5deg);transform-origin:0 100%}
+.sig-mask{display:block;overflow:hidden}
+.sig-clip{display:block;overflow:hidden;transform:translateX(-101%)}
+.sig-txt{display:block;padding:4px 12px 6px 8px;white-space:nowrap;transform:translateX(101%);font-family:"Caveat",cursive;font-weight:600;font-size:54px;line-height:1;color:var(--accent);-webkit-text-stroke:5px var(--bg);paint-order:stroke fill}
+.sig-pen{position:absolute;left:4px;top:58%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--accent);opacity:0}
+.sig-line{position:absolute;left:6px;right:4px;bottom:-6px;height:12px;transform:scaleX(0);transform-origin:0 50%}
+.sig-line svg{display:block;width:100%;height:100%;overflow:visible}
+.sig-line path{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.sig-still{transition:none}
+.sig-still .sig-clip,.sig-still .sig-txt,.sig-still .sig-line{transform:none}
+@media (max-width:1180px){.sig-txt{font-size:44px}}
+@media (max-width:900px){
+  .sig-txt{font-size:34px;padding:2px 9px 4px 6px}
+  .sig-tilt{background:var(--bg);border-radius:8px;padding:0 4px 6px}
+  .sig-line{bottom:1px;left:10px;right:10px;height:9px}
+  .sig-pen{width:6px;height:6px;margin-top:-3px}
+}
+@media (max-width:900px) and (max-height:520px){.sig-txt{font-size:26px}}
+
+/* ---------- voyage line: the section guide (extras.js). A dashed route down the left edge, a bottom dock on phones ---------- */
+.voy,.voy *{box-sizing:border-box}
+.voy button{appearance:none;-webkit-appearance:none;font-family:inherit;color:inherit;background:none;border:0;margin:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.voy button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.voy{position:fixed;z-index:12;left:max(8px,env(safe-area-inset-left));top:0;bottom:0;display:flex;align-items:center;pointer-events:none}
+.voy-dock{position:relative;display:flex;align-items:center}
+.voy-track{position:relative;width:28px;height:clamp(300px,60vh,520px);max-height:calc(100vh - 190px);pointer-events:auto}
+.voy-track::before{content:"";position:absolute;left:13px;top:12px;bottom:12px;border-left:2px dashed var(--ink);opacity:.4}
+.voy-stops{position:relative;list-style:none;margin:0;padding:0;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.voy-stops>li{flex:0 1 24px;min-height:0}
+.voy-stop{position:relative;display:block;width:28px;height:24px}
+.voy-dot{position:absolute;left:9px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.voy-stop.voy-done .voy-dot{background:var(--accent);border-color:var(--accent)}
+.voy-stop.voy-now .voy-dot{opacity:0}
+.voy-label{position:absolute;left:100%;top:-1px;margin-left:24px;height:26px;padding:0 10px;border:2px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:600;line-height:22px;white-space:nowrap;opacity:0;transform:translateX(-6px);pointer-events:none}
+.voy-stop:hover .voy-label,.voy-stop:focus-visible .voy-label{opacity:1;transform:none}
+.voy-ship{position:absolute;left:0;right:0;top:12px;bottom:12px;pointer-events:none;transform:translateY(calc(var(--voy-p,0) * 1%))}
+/* the marker: the current section's icon, on a small patch of page colour so the dashes do not show through it */
+.voy-mark{position:absolute;left:-3px;top:-17px;width:34px;height:34px;display:grid;place-items:center}
+.voy-mark::before{content:"";position:absolute;left:8px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--bg)}
+.voy-mark img{position:relative;display:block;width:34px;height:auto}
+.voy-mark.voy-sq img{width:32px;height:32px}
+.voy-count{position:absolute;left:36px;top:-14px;display:none;font-family:"Caveat",cursive;font-weight:600;font-size:15px;line-height:.85;color:var(--accent);white-space:nowrap}
+.voy-count b{display:block;font-size:20px;font-weight:600}
+@media (min-width:1440px){.voy-count{display:block}}
+.voy-track:hover .voy-count,.voy-track:focus-within .voy-count{opacity:0}
+.voy-count2,.voy-open,.voy-sheet{display:none}
+/* the blue footer: fade while it only half covers the line, go white once it is fully behind it */
+.voy.voy-part{opacity:0}
+.voy.voy-part .voy-track{pointer-events:none}
+.voy.voy-blue .voy-track::before{border-color:#fff;opacity:.75}
+.voy.voy-blue .voy-dot{background:transparent;border-color:#fff}
+.voy.voy-blue .voy-stop.voy-done .voy-dot{background:#fff;border-color:#fff}
+.voy.voy-blue .voy-count{color:#fff}
+.voy.voy-blue .voy-mark::before{background:var(--accent)}
+.voy.voy-blue button:focus-visible{outline-color:#fff}
+
+/* phones and touch screens: a slim dock above the safe area; one tap opens the stops as a sheet */
+@media (max-width:900px),(hover:none) and (pointer:coarse){
+  .voy{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));top:auto;bottom:max(12px,env(safe-area-inset-bottom));display:block;max-width:400px;margin:0 auto}
+  .voy-dock{pointer-events:auto;gap:12px;height:44px;padding:0 14px 0 22px;background:var(--bg);border:2px solid var(--ink);border-radius:999px;box-shadow:0 3px 0 var(--ink)}
+  .voy-track{flex:1;min-width:0;width:auto;height:24px;max-height:none;pointer-events:none}
+  .voy-track::before{left:6px;right:6px;top:11px;bottom:auto;border-left:0;border-top:2px dashed var(--ink)}
+  .voy-stops{flex-direction:row}
+  .voy-stops>li{flex:none}
+  .voy-stop{width:12px}
+  .voy-dot{left:2px;top:8px;width:8px;height:8px}
+  .voy-label,.voy-count{display:none}
+  .voy-ship{left:6px;right:6px;top:0;bottom:0;transform:translateX(calc(var(--voy-p,0) * 1%))}
+  .voy-mark{left:-15px;top:-3px;width:30px;height:30px}
+  .voy-mark::before{left:6px;top:6px}
+  .voy-mark img{width:30px}
+  .voy-mark.voy-sq img{width:28px;height:28px}
+  .voy-count2{display:block;flex:none;min-width:3.4em;text-align:right;font-family:"Caveat",cursive;font-weight:600;font-size:19px;line-height:1;color:var(--accent);white-space:nowrap}
+  .voy-open{display:block;position:absolute;inset:-2px;border-radius:999px}
+  .voy.voy-away{opacity:0;visibility:hidden}
+  .voy.voy-away .voy-dock{pointer-events:none}
+  .voy-sheet{display:block;position:fixed;left:0;right:0;margin:0 auto;width:min(400px,calc(100vw - 24px));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 56px);max-height:min(66dvh,calc(100dvh - 150px));background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:18px;box-shadow:0 3px 0 var(--ink);overflow:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateY(8px);pointer-events:none}
+  .voy-sheet.voy-on{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+  .voy-list{list-style:none;margin:0;padding:6px;display:grid;gap:2px;grid-auto-flow:column;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(var(--voy-rows,7),auto)}
+  .voy-item{display:flex;align-items:center;gap:7px;width:100%;min-height:44px;padding:0 6px;border-radius:12px;text-align:left;font-size:14px;font-weight:600;line-height:1.2;color:var(--soft)}
+  .voy-tick{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:#fff}
+  .voy-tick svg{width:12px;height:12px;opacity:0}
+  .voy-num{flex:none;width:1.4em;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+  .voy-item.voy-done{color:var(--ink)}
+  .voy-item.voy-done .voy-tick{background:var(--accent);border-color:var(--accent)}
+  .voy-item.voy-done .voy-tick svg{opacity:1}
+  .voy-item.voy-now{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+  .voy-item.voy-now .voy-tick{border:6px solid var(--accent)}
+}
+/* a phone on its side: the dock shrinks into the bottom right corner so it stays off the words */
+@media (max-width:900px) and (max-height:520px),(hover:none) and (pointer:coarse) and (max-height:520px){
+  .voy{max-width:216px;margin-right:0}
+  .voy-count2{display:none}
+  .voy-dock{padding-right:22px}
+  .voy-sheet{left:auto;right:max(12px,env(safe-area-inset-right));margin:0}
+}
+/* the narrowest phones: no room for the handwriting or the numbers */
+@media (max-width:359px){.voy-count2,.voy-num{display:none}.voy-dock{padding-right:22px}}
+@media (prefers-reduced-motion:no-preference){
+  .voy{transition:opacity .25s,visibility 0s}
+  .voy.voy-away{transition:opacity .25s,visibility 0s .25s}
+  .voy-ship{transition:transform .8s cubic-bezier(.16,1,.3,1)}
+  .voy-mark img{animation:voy-bob 3.2s ease-in-out infinite}
+  .voy-label{transition:opacity .18s,transform .22s cubic-bezier(.16,1,.3,1)}
+  .voy-dot,.voy-count{transition:opacity .2s}
+  .voy-sheet{transition:opacity .18s,transform .24s cubic-bezier(.16,1,.3,1),visibility 0s .24s}
+  .voy-sheet.voy-on{transition:opacity .18s,transform .24s cubic-bezier(.16,1,.3,1),visibility 0s}
+}
+@keyframes voy-bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-3px) rotate(4deg)}}
+/* the two reading panels fill the screen like a slide, content centred when it is shorter */
+section.panel{min-height:100vh;display:flex;align-items:center}
+section.panel>.inner{width:100%}
+@media (max-width:900px),(hover:none) and (pointer:coarse){section.panel{min-height:100lvh}}
