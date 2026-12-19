@@ -100,8 +100,11 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const y = scrollY, vh = innerHeight, top = (el) => el.getBoundingClientRect().top + y;
     let i = stops.findLastIndex((el) => top(el) <= y + 2); if (i < 0) i = 0;
     const el = stops[i], t = top(el), tall = el.offsetHeight > vh + 4;
-    if (tall && dir > 0 && t + el.offsetHeight - (y + vh) > 4) return false;
-    if (tall && dir < 0 && y - t > 4) return false;
+    // inside a section taller than the screen the browser scrolls normally, unless only a short stretch is left:
+    // then one move glides to that section's edge instead of stopping part-way
+    const below = t + el.offsetHeight - (y + vh), above = y - t, near = vh * 0.5;
+    if (tall && dir > 0 && below > 4) { if (below > near) return false; glide(y + below); return true; }
+    if (tall && dir < 0 && above > 4) { if (above > near) return false; glide(t); return true; }
     let to;
     if (dir > 0) { if (i + 1 >= stops.length) return false; to = top(stops[i + 1]); }
     else if (!tall && y - t > 4) to = t;
