@@ -231,10 +231,12 @@ function draw(now, tg) {
   // sized from the room the chapter's text leaves, so the two never overlap
   const under = narrow || k === 0; // portrait sits under the words: always on phones, and on the first slide
   if (under !== wasUnder) { wasUnder = under; document.documentElement.classList.toggle('hero-centred', under && !narrow); }
-  const room = vh - (k ? vh * 0.08 : 0) - (narrow ? 96 : 112) - (cols[k] ? cols[k].h : 0) - (narrow ? 48 : 34);
-  const box = narrow ? Math.max(140, Math.min(vw * 0.74, vh * 0.42, room)) : under ? Math.max(240, Math.min(vh * 0.66, vw * 0.5, room)) : Math.max(220, Math.min(vh * 0.78, vw * 0.44, vw - colEnd - 70));
+  // the last slide is shorter on tablets and desktop so the footer shows beneath it: the portrait keeps to the part that is visible
+  const peek = k === CHAPTERS.length - 1 && vw >= 700, PH = peek ? vh * 0.64 : vh;
+  const room = PH - (k ? vh * 0.08 : 0) - (narrow ? 96 : 112) - (cols[k] ? cols[k].h : 0) - (narrow ? 48 : 34);
+  const box = narrow ? Math.max(140, Math.min(vw * 0.74, vh * 0.42, room)) : under ? Math.max(240, Math.min(vh * 0.66, vw * 0.5, room)) : Math.max(220, Math.min(vh * 0.78, vw * 0.44, vw - colEnd - 70, peek ? PH - 108 : 1e9));
   const bx = under ? (vw - box) / 2 : Math.min(vw - box - 16, Math.max(colEnd + 36, vw * 0.71 - box / 2 + (k % 2 ? 6 : -6) * settle));
-  const by = under ? vh - box - 14 : vh * 0.53 - box / 2;
+  const by = under ? PH - box - 14 : peek ? 92 + (PH - 92 - box) / 2 : vh * 0.53 - box / 2;
 
   const { x, y, sx, sy, sp, s1, c1, s2, c2 } = dots, { hx, hy, sz } = sets[k] || dots;
   const R = narrow ? 60 : 95, unit = Math.max(1, (box / 640) * dpr * 1.7) * (narrow ? PHONE_INK : 1);
@@ -268,9 +270,9 @@ function draw(now, tg) {
     let near = false;
     if (d2 < R * R) {
       const d = Math.sqrt(d2) || 1;
-      const f = 1 - d / R; tx += (ddx / d) * f * f * 34; ty += (ddy / d) * f * f * 34;
+      const f = 1 - d / R, push = narrow ? 34 : 14; tx += (ddx / d) * f * f * push; ty += (ddy / d) * f * f * push; // desktop: a gentle nudge, so the face stays whole inside the ring
       // desktop: a loose ring of dots around the pointer turns blue, with a light sprinkle inside it
-      if (!narrow) { const h = (i * 0.618034) % 1, u = d / R; near = u > 0.32 && u < 0.48 ? h < 0.5 : u <= 0.32 && h < 0.07; }
+      if (!narrow) { const h = (i * 0.618034) % 1, u = d / R; const g = (u - 0.44) / 0.09; near = h < 0.14 * Math.exp(-g * g) + (u < 0.44 ? 0.03 : 0.01); }
     }
     if (!reduce) { tx += sA * c1[i] + cA * s1[i]; ty += cB * c2[i] - sB * s2[i]; } // faint living shimmer
     if (reduce) { x[i] = tx; y[i] = ty; } else { const kf = Math.min(1, sp[i] * step); x[i] += (tx - x[i]) * kf; y[i] += (ty - y[i]) * kf; }
