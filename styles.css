@@ -510,3 +510,6 @@ section.panel>.inner{width:100%}
 
 /* tablets and desktop: the contact slide is shorter, so the top of the time zones section shows beneath it and invites one more scroll */
 @media (min-width:700px){section.screen.contact{min-height:64vh}}
+
+/* touch screens: every swipe settles on a section, so the portrait always re-forms on a whole slide and never rests half-way between two */
+@media (hover:none) and (pointer:coarse){html{scroll-snap-type:y mandatory}.screen{scroll-snap-stop:always}}
