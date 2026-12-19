@@ -367,3 +367,10 @@ html:not(.mo) .foot-name .ch:hover{color:var(--tint);transform:rotate(var(--tilt
 
 /* keyboard focus must show on the blue footer too */
 .site-foot :focus-visible{outline-color:#fff}
+
+/* phones: slides and the canvas keep one height while the browser's toolbar slides in and out, so the page never reflows mid-scroll */
+@media (max-width:900px),(hover:none) and (pointer:coarse){
+  section.screen,.screen.hero,.screen{min-height:100lvh}
+  #scene{bottom:auto;height:100lvh}
+}
+.snap-end{position:absolute;left:0;bottom:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:end}

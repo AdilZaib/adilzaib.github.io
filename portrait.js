@@ -58,14 +58,21 @@ const smooth = (x) => x * x * (3 - 2 * x);
 
 const img = new Image();
 let dots = null, N = 0;       // flat arrays: home x/y, position x/y, size, scatter x/y, speed
-let vw = 1, vh = 1, dpr = 1, narrow = false, tops = [], cols = [], panels = [], colEnd = 0;
+const steady = matchMedia('(max-width:900px),(hover:none) and (pointer:coarse)');
+const probe = (h) => { const d = document.createElement('div'); d.style.cssText = `position:fixed;top:0;left:0;width:0;height:${h};visibility:hidden;pointer-events:none`; document.body.appendChild(d); return d; };
+const probeS = probe('100svh'), probeL = probe('100lvh');
+let vw = 1, vh = 1, sh = 1, dpr = 1, narrow = false, tops = [], cols = [], panels = [], colEnd = 0;
 const screens = [...document.querySelectorAll('[data-scene]')];
 
 function measure() {
   const was = narrow;
-  vw = document.documentElement.clientWidth; vh = innerHeight; narrow = vw <= 900; dpr = Math.min(devicePixelRatio || 1, 2);
+  vw = document.documentElement.clientWidth; vh = sh = innerHeight; narrow = vw <= 900; dpr = Math.min(devicePixelRatio || 1, 2);
+  let ch = vh;
+  // phones: the browser's toolbar slides away as you scroll and the visible height changes with it.
+  // Slides and canvas are sized to the tall screen and the portrait is placed inside the short one, so nothing moves or is rebuilt when it does.
+  if (steady.matches && probeS.offsetHeight && probeL.offsetHeight) { vh = probeS.offsetHeight; sh = ch = probeL.offsetHeight; }
   // only touch the bitmap when its size really changed: assigning the same size still wipes the frame
-  const cw = Math.round(vw * dpr), chh = Math.round(vh * dpr);
+  const cw = Math.round(vw * dpr), chh = Math.round(ch * dpr);
   if (canvas.width !== cw || canvas.height !== chh) { canvas.width = cw; canvas.height = chh; }
   const y = scrollY;
   tops = screens.map((s) => s.getBoundingClientRect().top + y);
@@ -78,7 +85,7 @@ new ResizeObserver(measure).observe(document.body);
 measure();
 
 // scroll is read inside the frame loop, never from a scroll listener
-function target() { let v = 0; for (let k = 1; k < tops.length; k++) v += clamp01((scrollY + vh - tops[k]) / (vh * 0.92)); return v; }
+function target() { let v = 0; for (let k = 1; k < tops.length; k++) v += clamp01((scrollY + sh - tops[k]) / (sh * 0.92)); return v; }
 
 function sample(img, count) {
   // Photographic stipple: every pixel of the picture may place at most one tiny dot, and the darker
