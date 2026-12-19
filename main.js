@@ -241,12 +241,19 @@ if (M) {
       const frag = document.createDocumentFragment();
       [...c.textContent].forEach((chr) => {
         if (!chr.trim()) { frag.append(chr); return; }
-        const s = document.createElement('span'); s.className = 'ch'; s.textContent = chr; s.style.setProperty('--tint', TINTS[n % TINTS.length]); s.style.setProperty('--tilt', (n % 2 ? 7 : -8) + 'deg'); n++;
+        const s = document.createElement('span'); s.className = 'ch'; s.textContent = chr; if (chr === 'i') { s.textContent = '\u0131'; s.classList.add('ch-i'); const d = document.createElement('i'); d.className = 'tittle'; d.style.animationDelay = (name.querySelectorAll('.tittle').length + frag.querySelectorAll('.tittle').length) * 1.45 + 's'; s.append(d); } s.style.setProperty('--tint', TINTS[n % TINTS.length]); s.style.setProperty('--tilt', (n % 2 ? 7 : -8) + 'deg'); n++;
         frag.append(s);
       });
       c.replaceWith(frag);
     });
     split(name);
+    // each i keeps its stem; its dot is a separate piece that hops. The dot is placed from the real baseline of the letter.
+    const seat = () => name.querySelectorAll('.ch-i').forEach((ch) => {
+      const p = document.createElement('span'); p.style.cssText = 'display:inline-block;width:0;height:0'; ch.prepend(p);
+      const em = parseFloat(getComputedStyle(ch).fontSize) || 1;
+      ch.style.setProperty('--bl', ((p.getBoundingClientRect().bottom - ch.getBoundingClientRect().top) / em).toFixed(4) + 'em'); p.remove();
+    });
+    seat(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(seat);
     if (M && M.hover) name.querySelectorAll('.ch').forEach((ch, i) => {
       M.hover(ch, () => {
         ch.style.color = TINTS[i % TINTS.length];

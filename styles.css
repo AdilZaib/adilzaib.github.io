@@ -501,3 +501,9 @@ section.panel>.inner{width:100%}
 #scene{transition:opacity .2s linear}
 #scene.hold{opacity:0}
 @media (prefers-reduced-motion:reduce){#scene{transition:none}}
+
+/* footer name: the dot of each i is its own piece and hops */
+.foot-name .ch-i{position:relative}
+.foot-name .tittle{position:absolute;left:.039em;top:calc(var(--bl,.72em) - .795em);width:.22em;height:.215em;border-radius:50%;background:currentColor;transform-origin:50% 100%}
+@media (prefers-reduced-motion:no-preference){.foot-name .tittle{animation:tittle-hop 2.9s cubic-bezier(.3,0,.3,1) infinite}}
+@keyframes tittle-hop{0%,52%,100%{transform:none}58%{transform:translateY(.012em) scale(1.16,.78)}70%{transform:translateY(-.36em) scale(.9,1.12)}80%{transform:translateY(.012em) scale(1.2,.74)}87%{transform:translateY(-.07em) scale(.97,1.04)}93%{transform:translateY(0) scale(1.05,.94)}}

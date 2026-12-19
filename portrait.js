@@ -209,6 +209,7 @@ function frame(now) {
   }
 }
 const PHONE_INK = 1.28;
+let hotIdx = new Int32Array(24000), hotN = 0; // dots under the pointer, drawn in blue after the rest
 let ink = null, outImg = null, out32 = null, inkW = 0, inkH = 0;
 function draw(now, tg) {
   const dt = Math.min(0.05, (now - last) / 1000), step = dt * 60; last = now;
@@ -259,15 +260,22 @@ function draw(now, tg) {
   const soft = narrow && !window.__hard, W = canvas.width, H = canvas.height;
   let minX = W, minY = H, maxX = 0, maxY = 0;
   if (soft && (!ink || inkW !== W || inkH !== H)) { ink = new Float32Array(W * H); outImg = ctx.createImageData(W, H); out32 = new Uint32Array(outImg.data.buffer); inkW = W; inkH = H; }
+  hotN = 0;
   for (let i = i0; i < N; i++) {
     let tx = bx + hx[i] * box + sx[i] * scatter * box, ty = by + hy[i] * box + sy[i] * scatter * box;
     if (i >= w0) { const j = i - w0, f = j / wn; if (wt > 0.5 + f * 0.9 && wt < 5.1 + f * 0.9) { tx = wcx + wp[j * 2]; ty = wcy + wp[j * 2 + 1]; } }
     const ddx = tx - px, ddy = ty - py, d2 = ddx * ddx + ddy * ddy;
-    if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R); tx += (ddx / d) * f * f * 34; ty += (ddy / d) * f * f * 34; }
+    let near = false;
+    if (d2 < R * R) {
+      const d = Math.sqrt(d2) || 1;
+      const f = 1 - d / R; tx += (ddx / d) * f * f * 34; ty += (ddy / d) * f * f * 34;
+      // desktop: a loose ring of dots around the pointer turns blue, with a light sprinkle inside it
+      if (!narrow) { const h = (i * 0.618034) % 1, u = d / R; near = u > 0.32 && u < 0.48 ? h < 0.5 : u <= 0.32 && h < 0.07; }
+    }
     if (!reduce) { tx += sA * c1[i] + cA * s1[i]; ty += cB * c2[i] - sB * s2[i]; } // faint living shimmer
     if (reduce) { x[i] = tx; y[i] = ty; } else { const kf = Math.min(1, sp[i] * step); x[i] += (tx - x[i]) * kf; y[i] += (ty - y[i]) * kf; }
     const size = sz[i] * grow;
-    if (!soft) { ctx.fillRect(x[i] * dpr, y[i] * dpr, size, size); continue; }
+    if (!soft) { if (near && hotN < hotIdx.length) hotIdx[hotN++] = i; else ctx.fillRect(x[i] * dpr, y[i] * dpr, size, size); continue; }
     // phones: add the dot's coverage to the ink buffer (same anti-aliased square, no draw call)
     const X = x[i] * dpr, Y = y[i] * dpr, X1 = X + size, Y1 = Y + size;
     if (X < 0 || Y < 0 || X1 >= W || Y1 >= H) continue;
@@ -281,6 +289,7 @@ function draw(now, tg) {
       }
     }
   }
+  if (hotN) { ctx.fillStyle = HOT; for (let j = 0; j < hotN; j++) { const i = hotIdx[j], size = sz[i] * grow * 1.3; ctx.fillRect(x[i] * dpr, y[i] * dpr, size, size); } }
   if (soft && maxX > minX) {
     // one pass turns ink into pixels and empties the buffer; one call puts them on the canvas
     for (let qy = minY; qy < maxY; qy++) { const row = qy * W; for (let qx = minX; qx < maxX; qx++) { const v = ink[row + qx]; out32[row + qx] = v ? (v << 24) | 0x1e201b : 0; ink[row + qx] = 0; } }
