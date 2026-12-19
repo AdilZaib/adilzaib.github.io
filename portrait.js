@@ -157,7 +157,7 @@ function pump() {
   pumping = true;
   later(() => {
     pumping = false;
-    if (touch.matches && performance.now() - movedAt < 400) { setTimeout(pump, 400); return; } // never sample mid-scroll
+    if (touch.matches && performance.now() - movedAt < 160) { setTimeout(pump, 160); return; } // never sample mid-scroll
     const k = todo[0]; if (dots && !sets[k]) sets[k] = sample(extra[k], N); pump();
   });
 }
@@ -186,12 +186,14 @@ function frame(now) {
   const tg = target();
   if (touch.matches && !reduce) {
     const yNow = scrollY;
-    if (yNow !== lastY) { lastY = yNow; movedAt = now; }
-    const moving = now - movedAt < 120, far = Math.abs(tg - s) > 0.5;
+    // the last stretch of a swipe settling on a section creeps along for a long time: once it is nearly there and slow, treat it as arrived
+    const dy = Math.abs(yNow - lastY), near = Math.abs(tg - Math.round(tg)) < 0.05 && dy < 2.5;
+    if (yNow !== lastY) { lastY = yNow; if (!near) movedAt = now; }
+    const moving = now - movedAt < 70, far = Math.abs(tg - s) > 0.5;
     const hold = moving && far; // the slide under the portrait has changed: fade the old one out (opacity only, no drawing)
     if (hold !== held) { held = hold; canvas.classList.toggle('hold', hold); }
     if (moving) { last = now; return; }
-    if (far) s = tg + (s < tg ? -0.45 : 0.45); // at rest: start loose and gather into the slide that is on screen
+    if (far) s = tg + (s < tg ? -0.24 : 0.24); // at rest: start loose and gather into the slide that is on screen
   }
   const gap = now - lastDraw;
   if (gap < 11 || (idle && gap < 30 && Math.abs(tg - s) < 0.002)) return;
@@ -215,7 +217,8 @@ function draw(now, tg) {
   const dt = Math.min(0.05, (now - last) / 1000), step = dt * 60; last = now;
   if (!reduce) clock += dt;
   intro = Math.min(1, intro + dt * 0.6);
-  s += (tg - s) * (reduce ? 1 : Math.min(1, dt * 5));
+  const pace = touch.matches ? 2.2 : 1; // phones re-form the portrait after every swipe, so it gathers faster there
+  s += (tg - s) * (reduce ? 1 : Math.min(1, dt * 5 * pace));
   if (!dots) return;
   // nothing to draw while an opaque content panel covers the whole screen: wipe once, then do no canvas work
   const top = scrollY; let hid = false; for (let i = 0; i < panels.length; i++) if (top >= panels[i][0] && top + vh <= panels[i][1]) { hid = true; break; }
@@ -275,7 +278,7 @@ function draw(now, tg) {
       if (!narrow) { const h = (i * 0.618034) % 1, u = d / R; const g = (u - 0.44) / 0.09; near = h < 0.14 * Math.exp(-g * g) + (u < 0.44 ? 0.03 : 0.01); }
     }
     if (!reduce) { tx += sA * c1[i] + cA * s1[i]; ty += cB * c2[i] - sB * s2[i]; } // faint living shimmer
-    if (reduce) { x[i] = tx; y[i] = ty; } else { const kf = Math.min(1, sp[i] * step); x[i] += (tx - x[i]) * kf; y[i] += (ty - y[i]) * kf; }
+    if (reduce) { x[i] = tx; y[i] = ty; } else { const kf = Math.min(1, sp[i] * step * pace); x[i] += (tx - x[i]) * kf; y[i] += (ty - y[i]) * kf; }
     const size = sz[i] * grow;
     if (!soft) { if (near && hotN < hotIdx.length) hotIdx[hotN++] = i; else ctx.fillRect(x[i] * dpr, y[i] * dpr, size, size); continue; }
     // phones: add the dot's coverage to the ink buffer (same anti-aliased square, no draw call)
