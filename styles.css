@@ -211,7 +211,7 @@ p{color:var(--soft)}
 
 /* ---------- timeline scrolling: every scroll lands on a full screen ---------- */
 /* touch screens snap natively; mouse and trackpad are handled in main.js so one scroll always moves one screen */
-@media (hover:none) and (pointer:coarse){html{scroll-snap-type:y proximity}}
+/* touch screens scroll freely: no snapping */
 .screen{min-height:100dvh;scroll-snap-align:start}
 /* the long content sections snap at their top, then scroll freely inside */
 .panel{scroll-snap-align:start}
