@@ -217,7 +217,7 @@ function draw(now, tg) {
   const dt = Math.min(0.05, (now - last) / 1000), step = dt * 60; last = now;
   if (!reduce) clock += dt;
   intro = Math.min(1, intro + dt * 0.6);
-  const pace = touch.matches ? 2.2 : 1; // phones re-form the portrait after every swipe, so it gathers faster there
+  const pace = touch.matches ? 2.2 : 1.8; // phones re-form the portrait after every swipe; desktop gathers briskly too so big screens do not wait
   s += (tg - s) * (reduce ? 1 : Math.min(1, dt * 5 * pace));
   if (!dots) return;
   // nothing to draw while an opaque content panel covers the whole screen: wipe once, then do no canvas work
